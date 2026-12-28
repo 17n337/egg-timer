@@ -203,7 +203,7 @@
         <span id="step2-hint" class="text-xs text-gray-500">点击切换，自动重算步骤与时间</span>
       </div>
 
-      <div id="doneness-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+      <div id="doneness-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
     </section>
 
     <!-- Summary Card for Selected Egg -->
@@ -337,6 +337,18 @@
         toastReset: '已重置当前步骤与计时器',
         toastNextStarted: '已自动开始下一步计时',
         presets: {
+          kopitiam: {
+            name: '新马半生熟蛋', shortDesc: '蛋白奶滑微凝，蛋黄全流心',
+            desc: '经典新马 Kopitiam 早餐风味！蛋白呈乳白嫩滑状，蛋黄温热全流心，淋上黑酱油与白胡椒粉最地道。',
+            method: '沸水关火焖',
+            tip: '新马半生熟蛋用刚烧开的 100°C 沸水直接关火加盖焖（不用兑冷水）；出锅只需稍过冷水不烫手即可敲开，趁热加黑酱油和白胡椒粉！',
+            steps: {
+              prep: (ctx) => ({ title: '大火烧开足量清水', detail: `锅中倒入约 ${ctx.boilLabel} 清水（${ctx.count} 颗蛋需完全没过），大火烧至大滚沸腾。` }),
+              drop: (ctx) => ({ title: '立刻关火，轻放鸡蛋加盖', detail: `水大滚后立刻关火（不用兑冷水），用勺子将 ${ctx.count} 颗${ctx.tempWord}鸡蛋轻轻放入滚水中，马上盖紧锅盖。` }),
+              cook: () => ({ title: '加盖关火焖煮', detail: '全程保持关火并盖紧锅盖，不要中途掀开，点击下方开始计时。', doneHint: '新马半生熟蛋焖好啦！请立刻捞出，稍微过一下冷水不烫手就能敲开！' }),
+              cool: () => ({ title: '短暂过冷水（防烫手）', detail: '浸入冷水约 1 分钟降温至不烫手即可（别泡太久，保持温热才好吃），敲入碟子加黑酱油与白胡椒粉。', doneHint: '完成！敲进小碟子，淋上黑酱油、撒白胡椒粉，配咖椰烤面包开动！' })
+            }
+          },
           onsen: {
             name: '温泉蛋', shortDesc: '蛋白如豆花，蛋黄流心',
             desc: '蛋白呈嫩滑半透明豆花状，蛋黄浓稠流心，适合搭配酱油、乌冬面或盖饭。',
@@ -458,6 +470,18 @@
         toastReset: 'Progress & timers reset',
         toastNextStarted: 'Started next step timer',
         presets: {
+          kopitiam: {
+            name: 'Kopitiam Half-Boiled', shortDesc: 'MY/SG classic · silky white, runny yolk',
+            desc: 'Iconic Malaysia & Singapore kopitiam breakfast egg: milky, tender semi-set white with a warm, fully runny yolk.',
+            method: 'Off-Heat Boil Steep',
+            tip: 'Steep straight in freshly boiled water off the heat (no cold water added). Cool just briefly so it stays warm—serve with dark soy sauce & white pepper!',
+            steps: {
+              prep: (ctx) => ({ title: 'Bring water to a rolling boil', detail: `Boil ${ctx.boilLabel} of water (enough to fully submerge all ${ctx.count} eggs).` }),
+              drop: (ctx) => ({ title: 'Turn off heat, add eggs & cover', detail: `Turn off the heat immediately (do not add cold water), gently lower ${ctx.count} ${ctx.tempWord} eggs in with a spoon, and cover tightly.` }),
+              cook: () => ({ title: 'Covered off-heat steep', detail: 'Keep heat off and lid tightly closed without peeking. Press Start below.', doneHint: 'Kopitiam half-boiled eggs are ready! Remove immediately!' }),
+              cool: () => ({ title: 'Brief cool rinse (to handle)', detail: 'Dip in cool water for ~1 min just so shells are easy to hold while keeping eggs warm, then crack into a saucer.', doneHint: 'Ready! Top with dark soy sauce & white pepper and enjoy with kaya toast!' })
+            }
+          },
           onsen: {
             name: 'Onsen Egg', shortDesc: 'Silky custard white, runny yolk',
             desc: 'Delicate tofu-like egg white with a rich, velvety runny yolk. Ideal for ramen, udon, or rice bowls.',
@@ -577,6 +601,18 @@
         toastReset: 'Progreso y temporizadores reiniciados',
         toastNextStarted: 'Siguiente temporizador iniciado',
         presets: {
+          kopitiam: {
+            name: 'Huevo Kopitiam', shortDesc: 'Clásico MY/SG · clara lechosa y yema líquida',
+            desc: 'Clásico desayuno de Malasia y Singapur: clara sedosa semicuajada y yema tibia totalmente líquida.',
+            method: 'Infusión hirviendo',
+            tip: 'Se reposa directo en agua recién hervida con el fuego apagado; sírvelo tibio con salsa de soja oscura y pimienta blanca.',
+            steps: {
+              prep: (ctx) => ({ title: 'Hervir abundante agua', detail: `Hierve ${ctx.boilLabel} de agua para cubrir bien los ${ctx.count} huevos.` }),
+              drop: (ctx) => ({ title: 'Apagar fuego, añadir huevos y tapar', detail: `Apaga el fuego al hervir, introduce ${ctx.count} huevos ${ctx.tempWord} con cuchara y tapa de inmediato.` }),
+              cook: () => ({ title: 'Reposar tapado sin fuego', detail: 'Mantén tapado sin abrir hasta que suene el temporizador.', doneHint: '¡Huevos Kopitiam listos! Sácalos de inmediato.' }),
+              cool: () => ({ title: 'Enjuague breve', detail: 'Sumerge 1 minuto en agua fresca solo para poder sujetarlos tibios y ábrelos en un plato.', doneHint: '¡Listo! Añade salsa de soja oscura y pimienta blanca.' })
+            }
+          },
           onsen: {
             name: 'Huevo Onsen', shortDesc: 'Clara sedosa, yema líquida',
             desc: 'Clara suave tipo flan y yema cremosa líquida, ideal para ramen o arroz.',
@@ -696,6 +732,18 @@
         toastReset: 'Progression et minuteurs réinitialisés',
         toastNextStarted: 'Minuteur suivant démarré',
         presets: {
+          kopitiam: {
+            name: 'Œuf Kopitiam', shortDesc: 'Classique MY/SG · blanc laiteux, jaune coulant',
+            desc: 'Célèbre petit-déjeuner de Malaisie et Singapour : blanc soyeux mi-pris et jaune chaud entièrement liquide.',
+            method: 'Infusion eau bouillante',
+            tip: 'Infusez directement dans l’eau bouillante hors du feu et servez tiède avec sauce soja noire et poivre blanc.',
+            steps: {
+              prep: (ctx) => ({ title: 'Porter l’eau à ébullition', detail: `Faites bouillir ${ctx.boilLabel} d’eau pour couvrir les ${ctx.count} œufs.` }),
+              drop: (ctx) => ({ title: 'Couper le feu, plonger et couvrir', detail: `Coupez le feu dès ébullition, déposez ${ctx.count} œufs ${ctx.tempWord} et couvrez aussitôt.` }),
+              cook: () => ({ title: 'Infuser à couvert', detail: 'Gardez le couvercle fermé sans feu jusqu’à la sonnerie.', doneHint: 'Œufs Kopitiam prêts ! Sortez-les immédiatement.' }),
+              cool: () => ({ title: 'Rinçage bref', detail: 'Passez 1 min dans l’eau fraîche juste pour ne pas vous brûler, puis cassez dans une soucoupe.', doneHint: 'Prêt ! Servez avec sauce soja noire et poivre blanc.' })
+            }
+          },
           onsen: {
             name: 'Œuf Onsen', shortDesc: 'Blanc soyeux, jaune coulant',
             desc: 'Blanc fondant façon flan et jaune crémeux coulant, parfait sur ramen ou riz.',
@@ -815,6 +863,18 @@
         toastReset: 'Fortschritt und Timer zurückgesetzt',
         toastNextStarted: 'Nächster Timer gestartet',
         presets: {
+          kopitiam: {
+            name: 'Kopitiam-Ei', shortDesc: 'MY/SG Klassiker · seidiges Eiweiß, flüssig',
+            desc: 'Beliebtes Frühstück aus Malaysia & Singapur: milchig-zartes Eiweiß mit warmem, flüssigem Eigelb.',
+            method: 'Kochend ziehen lassen',
+            tip: 'Direkt im kochenden Wasser ohne Hitze ziehen lassen und warm mit dunkler Sojasauce & weißem Pfeffer servieren.',
+            steps: {
+              prep: (ctx) => ({ title: 'Wasser sprudelnd aufkochen', detail: `${ctx.boilLabel} Wasser für ${ctx.count} Eier zum Kochen bringen.` }),
+              drop: (ctx) => ({ title: 'Herd aus, Eier einlegen & zudecken', detail: `Herd sofort ausschalten, ${ctx.count} ${ctx.tempWord} Eier behutsam einlegen und sofort abdecken.` }),
+              cook: () => ({ title: 'Zugedeckt ziehen lassen', detail: 'Deckel geschlossen halten, bis der Timer klingelt.', doneHint: 'Kopitiam-Eier sind fertig! Sofort herausnehmen.' }),
+              cool: () => ({ title: 'Kurz abspülen', detail: 'Ca. 1 Min. kurz abschrecken, damit man sie warm aufschlagen kann.', doneHint: 'Fertig! Mit dunkler Sojasauce & weißem Pfeffer genießen.' })
+            }
+          },
           onsen: {
             name: 'Onsen-Ei', shortDesc: 'Seidiges Eiweiß, flüssiges Eigelb',
             desc: 'Zartes, puddingweiches Eiweiß mit cremig-flüssigem Eigelb.',
@@ -934,6 +994,18 @@
         toastReset: '手順とタイマーをリセットしました',
         toastNextStarted: '次のタイマーを開始しました',
         presets: {
+          kopitiam: {
+            name: '新馬半熟卵', shortDesc: 'コピティアム名物・とろとろ白身と黄身',
+            desc: 'マレーシア・シンガポール定番の朝食卵。白身は乳白色のとろとろ、黄身は温かい液状。',
+            method: '熱湯火止め放置',
+            tip: '沸騰したお湯の火を止めて差し水なしで放置するのが本場流。ダークソイソースと白胡椒でどうぞ！',
+            steps: {
+              prep: (ctx) => ({ title: 'たっぷりのお湯を沸かす', detail: `${ctx.count}個が完全に浸かる約${ctx.boilLabel}の水を沸騰させます。` }),
+              drop: (ctx) => ({ title: '火を止めて卵を入れフタをする', detail: `沸騰したらすぐ火を止め（差し水なし）、${ctx.tempWord}卵${ctx.count}個をそっと入れてフタを閉めます。` }),
+              cook: () => ({ title: 'フタをして放置', detail: '火を止めたままフタを開けずにタイマー終了まで待ちます。', doneHint: 'コピティアム半熟卵の完成！すぐ取り出してください。' }),
+              cool: () => ({ title: '軽く冷やす（やけど防止）', detail: '1分ほど冷水に浸けて手で持てる温度にし、小皿に割り入れます。', doneHint: '完成！ダークソイソースと白胡椒をかけてカヤトーストとどうぞ！' })
+            }
+          },
           onsen: {
             name: '温泉卵', shortDesc: 'とろとろ白身＆濃厚黄身',
             desc: '白身は豆腐のようにふるふる、黄身は濃厚なとろとろ食感。うどんや丼に最適。',
@@ -1053,6 +1125,18 @@
         toastReset: '진행 상태와 타이머를 초기화했습니다',
         toastNextStarted: '다음 단계 타이머를 시작했습니다',
         presets: {
+          kopitiam: {
+            name: '코피티암 반숙란', shortDesc: '말레이·싱가포르식 · 부드러운 반생숙',
+            desc: '말레이시아·싱가포르 대표 아침 달걀! 우유빛 부드러운 흰자와 따뜻하게 흐르는 노른자.',
+            method: '끓는 물 불 끄고 뜸',
+            tip: '찬물을 섞지 않고 갓 끓인 물에 불을 끄고 뚜껑을 덮어 익히는 것이 정통 방식입니다. 진간장과 흰 후추를 곁들이세요!',
+            steps: {
+              prep: (ctx) => ({ title: '물 팔팔 끓이기', detail: `${ctx.count}개가 완전히 잠길 약 ${ctx.boilLabel}의 물을 팔팔 끓이세요.` }),
+              drop: (ctx) => ({ title: '불 끄고 달걀 넣어 뚜껑 닫기', detail: `물이 끓으면 바로 불을 끄고(찬물 추가 없음), ${ctx.tempWord} 달걀 ${ctx.count}개를 넣어 뚜껑을 꼭 닫으세요.` }),
+              cook: () => ({ title: '뚜껑 닫고 뜸 들이기', detail: '뚜껑을 열지 말고 타이머가 울릴 때까지 기다리세요.', doneHint: '코피티암 반숙란 완성! 즉시 꺼내세요.' }),
+              cool: () => ({ title: '잠깐 식히기 (화상 방지)', detail: '손으로 잡을 수 있게 약 1분만 찬물에 담갔다 접시에 깨서 담으세요.', doneHint: '완성! 진간장과 흰 후추를 뿌려 카야토스트와 즐기세요!' })
+            }
+          },
           onsen: {
             name: '온센타마고', shortDesc: '순두부 흰자, 촉촉한 노른자',
             desc: '흰자는 순두부처럼 부드럽고 노른자는 진하게 흐르는 온천 달걀.',
@@ -1172,6 +1256,18 @@
         toastReset: 'Progresso e timers zerados',
         toastNextStarted: 'Próximo timer iniciado',
         presets: {
+          kopitiam: {
+            name: 'Ovo Kopitiam', shortDesc: 'Clássico MY/SG · clara sedosa e gema líquida',
+            desc: 'Clássico café da manhã da Malásia e Singapura: clara cremosa levemente cozida e gema morna bem líquida.',
+            method: 'Infusão fervente',
+            tip: 'Deixe descansar direto na água fervente com o fogo desligado; sirva morno com shoyu escuro e pimenta branca.',
+            steps: {
+              prep: (ctx) => ({ title: 'Ferver bastante água', detail: `Ferva ${ctx.boilLabel} de água para cobrir bem os ${ctx.count} ovos.` }),
+              drop: (ctx) => ({ title: 'Desligar fogo, colocar ovos e tampar', detail: `Desligue o fogo ao ferver, coloque ${ctx.count} ovos ${ctx.tempWord} com colher e tampe imediatamente.` }),
+              cook: () => ({ title: 'Descansar tampado sem fogo', detail: 'Mantenha tampado sem abrir até tocar o alarme.', doneHint: 'Ovos Kopitiam prontos! Retire imediatamente.' }),
+              cool: () => ({ title: 'Resfriar brevemente', detail: 'Mergulhe 1 minuto em água fria apenas para poder segurar morno e quebre no prato.', doneHint: 'Pronto! Sirva com shoyu escuro e pimenta branca.' })
+            }
+          },
           onsen: {
             name: 'Ovo Onsen', shortDesc: 'Clara sedosa, gema cremosa',
             desc: 'Clara macia tipo pudim e gema cremosa líquida, perfeito para lámen ou arroz.',
@@ -1291,6 +1387,18 @@
         toastReset: 'Kemajuan dan pemasa diset semula',
         toastNextStarted: 'Pemasa langkah seterusnya dimulakan',
         presets: {
+          kopitiam: {
+            name: 'Telur Separuh Masak', shortDesc: 'Klasik Kopitiam · putih lembut, kuning cair',
+            desc: 'Sarapan ikonik kopitiam Malaysia & Singapura: putih telur lembut bak susu dengan kuning hangat cair penuh.',
+            method: 'Rendam Air Didih',
+            tip: 'Rendam terus dalam air mendidih 100°C yang ditutup api (tanpa campur air sejuk). Hidang suam bersama kicap pekat & lada sulah!',
+            steps: {
+              prep: (ctx) => ({ title: 'Didihkan air mencukupi', detail: `Didihkan ${ctx.boilLabel} air sehingga benar-benar menggelegak untuk ${ctx.count} biji telur.` }),
+              drop: (ctx) => ({ title: 'Tutup api, masuk telur & tutup periuk', detail: `Tutup api serta-merta (jangan tambah air sejuk), masukkan ${ctx.count} biji telur ${ctx.tempWord} perlahan dan tutup rapat.` }),
+              cook: () => ({ title: 'Rendam bertutup tanpa api', detail: 'Biarkan bertutup rapat tanpa membuka penutup hingga penggera berbunyi.', doneHint: 'Telur separuh masak kopitiam siap! Angkat segera!' }),
+              cool: () => ({ title: 'Bilas sekejap (elak panas)', detail: 'Rendam air biasa ~1 minit sekadar mudah dipegang sambil kekal suam, pecahkan dalam piring.', doneHint: 'Siap! Tuang kicap pekat & serbuk lada sulah, nikmati dengan roti bakar kaya!' })
+            }
+          },
           onsen: {
             name: 'Telur Onsen', shortDesc: 'Putih lembut bak tauhu, kuning cair',
             desc: 'Putih telur sangat lembut seperti tauhu dan kuning pekat cair, sesuai dengan kicap atau ramen.',
@@ -1410,6 +1518,18 @@
         toastReset: 'تمت إعادة ضبط الخطوات والمؤقت',
         toastNextStarted: 'بدأ مؤقت الخطوة التالية',
         presets: {
+          kopitiam: {
+            name: 'بيض كوبيتيام', shortDesc: 'كلاسيكي ماليزي · بياض حريري وصفار سائل',
+            desc: 'فطور كوبيتيام الشهير في ماليزيا وسنغافورة: بياض حريري شبه ناضج وصفار دافئ سائل بالكامل.',
+            method: 'نقع بالماء المغلي',
+            tip: 'يُنقع مباشرة في الماء المغلي بعد إطفاء النار دون إضافة ماء بارد، ويُقدم دافئاً مع صلصة الصويا والفلفل الأبيض.',
+            steps: {
+              prep: (ctx) => ({ title: 'غلي ماء وفير', detail: `اغلِ ${ctx.boilLabel} من الماء لتغطية ${ctx.count} بيضات بالكامل.` }),
+              drop: (ctx) => ({ title: 'أطفئ النار وضع البيض وغطِّه', detail: `أطفئ النار فوراً عند الغليان، أنزل ${ctx.count} بيضات ${ctx.tempWord} بملعقة وغطِّ القدر بإحكام.` }),
+              cook: () => ({ title: 'النقع مغطى بدون نار', detail: 'أبقِ الغطاء مغلقاً حتى يرن المنبه.', doneHint: 'بيض كوبيتيام جاهز! أخرجه فوراً.' }),
+              cool: () => ({ title: 'شطف سريع للتقشير', detail: 'اغمسه دقيقة واحدة في ماء عادي حتى يسهل إمساكه دافئاً ثم اكسره في طبق.', doneHint: 'جاهز! أضف صلصة الصويا والفلفل الأبيض وبالعافية.' })
+            }
+          },
           onsen: {
             name: 'بيض أونسن', shortDesc: 'بياض ناعم جداً وصفار سائل',
             desc: 'بياض حريري ناعم وصفار غني سائل، مثالي للرامن والأرز.',
@@ -1529,6 +1649,18 @@
         toastReset: 'प्रगति और टाइमर रीसेट किए गए',
         toastNextStarted: 'अगले चरण का टाइमर शुरू हुआ',
         presets: {
+          kopitiam: {
+            name: 'कोपिटियाम हाफ-बॉइल्ड', shortDesc: 'मलेशिया/सिंगापुर क्लासिक · रेशमी सफेदी',
+            desc: 'मलेशिया और सिंगापुर का मशहूर कोपिटियाम नाश्ता: मलाईदार नरम सफेदी और गरम तरल ज़र्दी।',
+            method: 'उबलते पानी में भाप',
+            tip: 'उबलते पानी की गैस बंद कर सीधे अंडे ढककर रखें; डार्क सोया सॉस और सफेद मिर्च के साथ गरम परोसें।',
+            steps: {
+              prep: (ctx) => ({ title: 'पानी तेज़ उबालें', detail: `${ctx.count} अंडों के डूबने जितना ${ctx.boilLabel} पानी उबालें।` }),
+              drop: (ctx) => ({ title: 'गैस बंद कर अंडे डालें व ढकें', detail: `उबलते ही गैस बंद करें (ठंडा पानी न मिलाएं), ${ctx.count} ${ctx.tempWord} अंडे डालें और तुरंत ढक दें।` }),
+              cook: () => ({ title: 'ढककर बिना आंच पकाएं', detail: 'ढक्कन बंद रखें और टाइमर शुरू करें।', doneHint: 'कोपिटियाम हाफ-बॉइल्ड तैयार है! तुरंत निकालें।' }),
+              cool: () => ({ title: 'हल्का ठंडा करें', detail: 'पकड़ने लायक होने के लिए ~1 मिनट सामान्य पानी में रखें और प्लेट में फोड़ें।', doneHint: 'तैयार! सोया सॉस और सफेद मिर्च डालकर आनंद लें!' })
+            }
+          },
           onsen: {
             name: 'ऑनसेन एग', shortDesc: 'रेशमी सफेदी, तरल ज़र्दी',
             desc: 'कस्टर्ड जैसी मुलायम सफेदी और गाढ़ी तरल ज़र्दी, नूडल्स या चावल के लिए बढ़िया।',
@@ -1599,6 +1731,7 @@
     const SIZE_DELTA = { small: -30, medium: 0, large: 45 };
 
     const EGG_PRESETS = [
+      { id: 'kopitiam', yolkColor: '#F59E0B', yolkInner: '#FDE047', whiteOpacity: 0.62, yolkRadius: 10.6, cookSec: { fridge: 7 * 60 + 30, room: 6 * 60 + 30 }, coolSec: 1 * 60, stepIds: ['prep', 'drop', 'cook', 'cool'] },
       { id: 'onsen',  yolkColor: '#F59E0B', yolkInner: '#FBBF24', whiteOpacity: 0.72, yolkRadius: 10.5, cookSec: { fridge: 17 * 60, room: 14 * 60 }, coolSec: 2 * 60, stepIds: ['prep', 'drop', 'cook', 'cool'] },
       { id: 'runny',  yolkColor: '#F59E0B', yolkInner: '#FDE047', whiteOpacity: 0.94, yolkRadius: 10.0, cookSec: { fridge: 6 * 60,  room: 5 * 60  }, coolSec: 3 * 60, stepIds: ['boil', 'drop', 'cook', 'cool'] },
       { id: 'jammy',  yolkColor: '#EA580C', yolkInner: '#F59E0B', whiteOpacity: 1.00, yolkRadius: 9.8,  cookSec: { fridge: 7 * 60,  room: 6 * 60  }, coolSec: 3 * 60, stepIds: ['boil', 'drop', 'cook', 'cool'] },
@@ -1670,7 +1803,7 @@
 
     function getCountDeltaSec(preset) {
       if (state.temp !== 'fridge') return 0;
-      if (preset.id === 'onsen') {
+      if (preset.id === 'onsen' || preset.id === 'kopitiam') {
         return state.count >= 3 ? Math.ceil((state.count - 2) / 2) * 30 : 0;
       }
       return state.count >= 5 ? Math.ceil((state.count - 4) / 2) * 15 : 0;
@@ -1718,7 +1851,7 @@
         };
       });
 
-      if (preset.id !== 'onsen' && state.count >= 5 && steps[0]) {
+      if (preset.id !== 'onsen' && preset.id !== 'kopitiam' && state.count >= 5 && steps[0]) {
         steps[0].detail = `${steps[0].detail}${dict.manyEggsNote(state.count)}`;
       }
       return steps;
@@ -1755,7 +1888,7 @@
           <path d="M24 3C13.5 3 5 19.5 5 33.5C5 45.5 13.5 53 24 53C34.5 53 43 45.5 43 33.5C43 19.5 34.5 3 24 3Z"
                 fill="#FFFFFF" fill-opacity="${preset.whiteOpacity}" stroke="#E5E7EB" stroke-width="2.2"/>
           <circle cx="24" cy="34" r="${preset.yolkRadius}" fill="url(#yolk-${preset.id})" />
-          ${preset.id === 'onsen' || preset.id === 'runny'
+          ${preset.id === 'kopitiam' || preset.id === 'onsen' || preset.id === 'runny'
             ? `<ellipse cx="21" cy="31" rx="3.2" ry="2" fill="#FEF9C3" opacity="0.85" transform="rotate(-25 21 31)" />`
             : `<circle cx="21" cy="31" r="2.2" fill="#FEF9C3" opacity="0.55" />`
           }
@@ -2094,7 +2227,7 @@
 
       const countHint = document.getElementById('count-adjust-hint');
       const countDelta = getCountDeltaSec(preset);
-      if (preset.id === 'onsen') {
+      if (preset.id === 'onsen' || preset.id === 'kopitiam') {
         const { boilLabel } = getOnsenWaterInfo();
         countHint.textContent = countDelta > 0
           ? dict.countHintOnsenAdd(boilLabel, countDelta)
