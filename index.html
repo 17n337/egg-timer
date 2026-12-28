@@ -70,7 +70,7 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-200 selection:text-amber-900">
 
-  <!-- Sticky Active Timer Banner (shows when a timer is running or paused) -->
+  <!-- Sticky Active Timer Banner -->
   <div id="floating-timer-bar" class="hidden sticky top-0 z-40 bg-amber-600 text-white shadow-md">
     <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -96,7 +96,7 @@
   <div class="max-w-3xl mx-auto px-4 py-6 sm:py-8 space-y-6">
 
     <!-- Header -->
-    <header class="flex flex-wrap items-center justify-between gap-4">
+    <header class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center shadow-sm shrink-0">
           <svg viewBox="0 0 40 48" class="w-7 h-8" aria-hidden="true">
@@ -106,20 +106,33 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900">完美煮蛋计时器</h1>
-          <p class="text-xs sm:text-sm text-gray-500">按蛋温与熟度精准计算时间，分步提醒不翻车</p>
+          <h1 id="app-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900">完美煮蛋计时器</h1>
+          <p id="app-subtitle" class="text-xs sm:text-sm text-gray-500">按蛋温、数量与熟度精准计算时间，分步提醒不翻车</p>
         </div>
       </div>
 
-      <!-- Sound & Notification Controls -->
-      <div class="flex items-center gap-2">
+      <!-- Language, Sound & Mute Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="lang-select" aria-label="Language" class="text-xs sm:text-sm bg-white border border-amber-200 rounded-xl px-2.5 py-2 text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <option value="zh">🌐 简体中文</option>
+          <option value="en">🌐 English</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="ko">🌐 한국어</option>
+          <option value="pt">🌐 Português</option>
+          <option value="ms">🌐 Bahasa Melayu</option>
+          <option value="ar">🌐 العربية</option>
+          <option value="hi">🌐 हिन्दी</option>
+        </select>
         <select id="sound-style-select" aria-label="提示音风格" class="text-xs sm:text-sm bg-white border border-amber-200 rounded-xl px-2.5 py-2 text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <option value="chime">🔔 清脆铃声</option>
-          <option value="beep">⏱️ 经典嘀嘀</option>
-          <option value="melody">🎵 柔和提示</option>
+          <option value="chime" id="opt-chime">🔔 清脆铃声</option>
+          <option value="beep" id="opt-beep">⏱️ 经典嘀嘀</option>
+          <option value="melody" id="opt-melody">🎵 柔和提示</option>
         </select>
         <button id="test-sound-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-amber-200 hover:bg-amber-50 text-xs sm:text-sm font-semibold text-amber-800 transition shadow-sm">
-          <span>试听</span>
+          <span id="test-sound-label">试听</span>
         </button>
         <button id="mute-toggle-btn" type="button" aria-label="静音开关" class="p-2 rounded-xl bg-white border border-amber-200 hover:bg-amber-50 text-gray-700 transition shadow-sm" title="声音开关">
           <span id="mute-icon" class="text-base leading-none">🔊</span>
@@ -127,29 +140,29 @@
       </div>
     </header>
 
-    <!-- Step 1: Egg Temperature & Size -->
+    <!-- Step 1: Egg Temperature, Size & Count -->
     <section class="bg-white rounded-3xl border border-amber-100 shadow-sm p-5 space-y-5">
       <div>
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="text-sm font-bold text-gray-800 flex items-center gap-2">
             <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs flex items-center justify-center font-bold">1</span>
-            选择鸡蛋初始温度
+            <span id="step1-heading">选择鸡蛋初始温度</span>
           </h2>
           <span class="text-xs text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full font-medium" id="temp-diff-hint">冰箱蛋需多煮约 1–3 分钟</span>
         </div>
         <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="鸡蛋初始温度">
-          <button type="button" data-temp="fridge" class="temp-btn flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition">
+          <button type="button" data-temp="fridge" class="temp-btn flex items-center gap-3 p-3.5 rounded-2xl border-2 text-start transition">
             <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl shrink-0">❄️</div>
             <div class="min-w-0">
-              <div class="font-bold text-sm sm:text-base text-gray-900">冰箱冷藏取出</div>
-              <div class="text-xs text-gray-500">约 4°C · 刚从冰箱拿出来</div>
+              <div id="fridge-title" class="font-bold text-sm sm:text-base text-gray-900">冰箱冷藏取出</div>
+              <div id="fridge-sub" class="text-xs text-gray-500">约 4°C · 刚从冰箱拿出来</div>
             </div>
           </button>
-          <button type="button" data-temp="room" class="temp-btn flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition">
+          <button type="button" data-temp="room" class="temp-btn flex items-center gap-3 p-3.5 rounded-2xl border-2 text-start transition">
             <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-xl shrink-0">🌡️</div>
             <div class="min-w-0">
-              <div class="font-bold text-sm sm:text-base text-gray-900">常温鸡蛋</div>
-              <div class="text-xs text-gray-500">约 22°C · 室温放置</div>
+              <div id="room-title" class="font-bold text-sm sm:text-base text-gray-900">常温鸡蛋</div>
+              <div id="room-sub" class="text-xs text-gray-500">约 22°C · 室温放置</div>
             </div>
           </button>
         </div>
@@ -158,22 +171,22 @@
       <!-- Optional Size & Count Fine-tuning -->
       <div class="pt-3 border-t border-amber-100/80 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs sm:text-sm font-semibold text-gray-700">鸡蛋大小（可选微调）</div>
+          <div id="size-label" class="text-xs sm:text-sm font-semibold text-gray-700">鸡蛋大小（可选微调）</div>
           <div class="inline-flex bg-amber-50/80 p-1 rounded-xl border border-amber-100 gap-1" role="radiogroup" aria-label="鸡蛋大小">
-            <button type="button" data-size="small" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">小号 &lt;53g</button>
-            <button type="button" data-size="medium" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">常规 53–63g</button>
-            <button type="button" data-size="large" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">超大 &gt;63g</button>
+            <button type="button" data-size="small" id="size-small-btn" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">小号 &lt;53g</button>
+            <button type="button" data-size="medium" id="size-medium-btn" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">常规 53–63g</button>
+            <button type="button" data-size="large" id="size-large-btn" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">超大 &gt;63g</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="text-xs sm:text-sm font-semibold text-gray-700">一次煮几颗蛋</div>
+            <div id="count-label" class="text-xs sm:text-sm font-semibold text-gray-700">一次煮几颗蛋</div>
             <div id="count-adjust-hint" class="text-[11px] text-amber-700 mt-0.5">1–4 颗沸水煮无需额外加时</div>
           </div>
           <div class="inline-flex items-center bg-amber-50/80 p-1 rounded-xl border border-amber-100 gap-1">
             <button id="count-minus-btn" type="button" aria-label="减少鸡蛋数量" class="w-8 h-8 rounded-lg bg-white border border-amber-200/80 hover:bg-amber-100 text-amber-900 font-bold text-base flex items-center justify-center transition">−</button>
-            <span id="count-display" class="min-w-[3.5rem] text-center text-sm font-extrabold text-gray-900 tabular-nums">2 颗</span>
+            <span id="count-display" class="min-w-[3.75rem] text-center text-sm font-extrabold text-gray-900 tabular-nums">2 颗</span>
             <button id="count-plus-btn" type="button" aria-label="增加鸡蛋数量" class="w-8 h-8 rounded-lg bg-white border border-amber-200/80 hover:bg-amber-100 text-amber-900 font-bold text-base flex items-center justify-center transition">+</button>
           </div>
         </div>
@@ -182,25 +195,21 @@
 
     <!-- Step 2: Doneness Selection -->
     <section class="space-y-3">
-      <div class="flex items-center justify-between px-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <h2 class="text-sm font-bold text-gray-800 flex items-center gap-2">
           <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs flex items-center justify-center font-bold">2</span>
-          选择你想要的熟度
+          <span id="step2-heading">选择你想要的熟度</span>
         </h2>
-        <span class="text-xs text-gray-500">点击切换，自动重算步骤与时间</span>
+        <span id="step2-hint" class="text-xs text-gray-500">点击切换，自动重算步骤与时间</span>
       </div>
 
-      <div id="doneness-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <!-- Rendered dynamically -->
-      </div>
+      <div id="doneness-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
     </section>
 
     <!-- Summary Card for Selected Egg -->
     <section id="summary-card" class="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-3xl border border-amber-200/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
       <div class="flex items-center gap-4">
-        <div id="summary-svg-wrap" class="w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center shadow-sm shrink-0">
-          <!-- Egg SVG -->
-        </div>
+        <div id="summary-svg-wrap" class="w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center shadow-sm shrink-0"></div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h3 id="summary-title" class="text-lg sm:text-xl font-extrabold text-gray-900">拉面溏心蛋</h3>
@@ -211,7 +220,7 @@
       </div>
 
       <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-1 bg-white/80 sm:bg-transparent px-4 py-2.5 sm:p-0 rounded-2xl border border-amber-200/60 sm:border-0 shrink-0">
-        <span class="text-xs font-medium text-gray-500">核心加热时长</span>
+        <span id="summary-time-label" class="text-xs font-medium text-gray-500">核心加热时长</span>
         <span id="summary-main-time" class="text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums">07:00</span>
       </div>
     </section>
@@ -221,7 +230,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <h2 class="text-sm font-bold text-gray-800 flex items-center gap-2">
           <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs flex items-center justify-center font-bold">3</span>
-          制作步骤与分步计时
+          <span id="step3-heading">制作步骤与分步计时</span>
         </h2>
         <div class="flex items-center gap-2">
           <button id="notif-perm-btn" type="button" class="text-xs font-medium text-amber-700 hover:text-amber-900 bg-amber-100/70 hover:bg-amber-100 px-2.5 py-1 rounded-lg transition">
@@ -233,36 +242,26 @@
         </div>
       </div>
 
-      <div id="steps-list" class="space-y-3">
-        <!-- Steps rendered dynamically -->
-      </div>
+      <div id="steps-list" class="space-y-3"></div>
     </section>
 
     <!-- Quick Pro Tips -->
     <section class="bg-white/90 rounded-2xl border border-amber-100 p-4 text-xs sm:text-sm text-gray-600 flex items-start gap-3">
       <span class="text-lg leading-none mt-0.5">💡</span>
-      <div id="pro-tip-text" class="leading-relaxed">
-        小贴士：从冰箱刚取出的鸡蛋下沸水前，用勺子托着慢慢滑入锅中，并保持中小火微沸，可以大大减少蛋壳破裂。
-      </div>
+      <div id="pro-tip-text" class="leading-relaxed"></div>
     </section>
   </div>
 
-  <!-- Alarm Modal (Time's Up!) -->
+  <!-- Alarm Modal -->
   <div id="alarm-modal" class="hidden fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="alarm-modal-title">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-amber-400 alarm-pulse">
-      <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-4xl mb-4 bell-shake">
-        ⏰
-      </div>
+      <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-4xl mb-4 bell-shake">⏰</div>
       <h3 id="alarm-modal-title" class="text-xl font-extrabold text-gray-900">时间到啦！</h3>
-      <p id="alarm-modal-step" class="text-sm font-semibold text-amber-700 mt-1">步骤 3：微沸煮制</p>
-      <p id="alarm-modal-action" class="text-sm text-gray-600 mt-2.5 leading-relaxed">
-        请立即将鸡蛋捞出，放入冰水或冷水中降温止熟！
-      </p>
+      <p id="alarm-modal-step" class="text-sm font-semibold text-amber-700 mt-1"></p>
+      <p id="alarm-modal-action" class="text-sm text-gray-600 mt-2.5 leading-relaxed"></p>
 
       <div class="mt-6 space-y-2.5">
-        <button id="alarm-next-btn" type="button" class="hidden w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition">
-          停止响铃并开始下一步计时
-        </button>
+        <button id="alarm-next-btn" type="button" class="hidden w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition"></button>
         <button id="alarm-stop-btn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm transition">
           知道了，停止响铃
         </button>
@@ -272,262 +271,1354 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
-    <div id="toast-msg" class="bg-gray-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
-      提示消息
-    </div>
+    <div id="toast-msg" class="bg-gray-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
   </div>
 
   <script>
     // ==============================
-    // 1. Egg Doneness Data & Logic
+    // 1. Multi-Language Dictionary (Default: zh + 10 Top Languages)
     // ==============================
-    const SIZE_DELTA = {
-      small: -30,
-      medium: 0,
-      large: 45
-    };
-
-    const EGG_PRESETS = [
-      {
-        id: 'onsen',
-        name: '温泉蛋',
-        shortDesc: '蛋白如豆花，蛋黄流心',
-        desc: '蛋白呈嫩滑半透明豆花状，蛋黄浓稠流心，适合搭配酱油、乌冬面或盖饭。',
-        methodBadge: '关火焖煮法',
-        yolkColor: '#F59E0B',
-        yolkInner: '#FBBF24',
-        whiteOpacity: 0.72,
-        yolkRadius: 10.5,
-        cookSec: { fridge: 17 * 60, room: 14 * 60 },
-        coolSec: 2 * 60,
-        tip: '温泉蛋最关键的是水温（约 68–70°C）。1 升刚烧开的沸水兑入约 200ml 常温水，盖紧锅盖焖煮效果最稳定。',
-        buildSteps: (temp, cookSec, coolSec, count = 2) => {
-          const boilMl = 1000 + Math.max(0, count - 2) * 250;
-          const boilLabel = (boilMl / 1000).toFixed(boilMl % 1000 === 0 ? 0 : 2).replace(/0$/, '') + ' 升';
-          const ratio = (temp === 'fridge' && count >= 3) ? 0.15 : 0.2;
-          const coolWaterMl = Math.max(150, Math.round((boilMl * ratio) / 50) * 50);
-          return [
-          {
-            id: 'prep',
-            title: '烧水并准备降温冷水',
-            detail: `在锅中倒入约 ${boilLabel}清水（${count} 颗蛋需确保水量充足并完全没过），大火烧至沸腾。同时准备一碗常温水备用。`,
-            timed: false
+    const I18N = {
+      zh: {
+        dir: 'ltr', htmlLang: 'zh-CN',
+        pageTitle: '完美煮蛋计时器 · 熟度计算与分步计时',
+        appTitle: '完美煮蛋计时器',
+        appSubtitle: '按蛋温、数量与熟度精准计算时间，分步提醒不翻车',
+        sounds: { chime: '🔔 清脆铃声', beep: '⏱️ 经典嘀嘀', melody: '🎵 柔和提示' },
+        testSound: '试听',
+        step1Heading: '选择鸡蛋初始温度',
+        fridgeTitle: '冰箱冷藏取出', fridgeSub: '约 4°C · 刚从冰箱拿出来',
+        roomTitle: '常温鸡蛋', roomSub: '约 22°C · 室温放置',
+        sizeLabel: '鸡蛋大小（可选微调）',
+        sizes: { small: '小号 <53g', medium: '常规 53–63g', large: '超大 >63g' },
+        countLabel: '一次煮几颗蛋',
+        countUnit: (n) => `${n} 颗`,
+        tempDiffFridge: (d) => `当前为冰箱蛋，比常温多 ${d}`,
+        tempDiffRoom: (d) => `当前为常温蛋，比冰箱蛋少 ${d}`,
+        countHintOnsenAdd: (l, s) => `已自动调整水量至 ${l}，并加时 +${s} 秒`,
+        countHintOnsen: (n, l) => `已按 ${n} 颗自动配比水量（${l} 沸水）`,
+        countHintFridgeAdd: (s) => `多颗冰箱蛋会拉低水温，已自动加时 +${s} 秒`,
+        countHintRoomMany: '常温多颗蛋请确保水量充足，基本无需加时',
+        countHintDefault: '1–4 颗沸水煮水量充足时无需额外加时',
+        step2Heading: '选择你想要的熟度',
+        step2Hint: '点击切换，自动重算步骤与时间',
+        summaryTimeLabel: '核心加热时长',
+        step3Heading: '制作步骤与分步计时',
+        resetAll: '重置进度',
+        notifEnable: '🔔 开启系统通知',
+        notifEnabled: '✅ 系统通知已开启',
+        notifDenied: '🔕 通知已禁用（仍会响铃）',
+        notifFallback: '🔔 页面响铃提醒',
+        prepBadge: '准备步骤', timedBadge: '⏱ 需要计时',
+        statusRunning: '计时中...', statusPaused: '已暂停', statusDone: '已完成',
+        statusSuggested: (d) => `建议计时 ${d}`,
+        btnStart: '▶ 开始计时', btnPause: '⏸ 暂停计时', btnResume: '▶ 继续计时', btnRestart: '↻ 重新计时',
+        btnReset: '重置',
+        adjustLabel: '微调时间：', minus15: '-15秒', plus15: '+15秒',
+        floatingPause: '暂停', floatingResume: '继续', floatingJump: '查看步骤',
+        stepPrefix: (n, t) => `步骤 ${n}：${t}`,
+        stepShort: (n, t) => `步骤 ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · 时间到！`,
+        timeUpTab: (name) => `🔔 时间到！- ${name}`,
+        stopAlarm: '知道了，停止响铃',
+        stopAndNext: (t, mmss) => `停止响铃，开始「${t}」(${mmss})`,
+        tipPrefix: '小贴士：',
+        fmtMin: (m) => `${m} 分钟`,
+        fmtMinSec: (m, s) => `${m} 分 ${s} 秒`,
+        tempWordFridge: '刚从冰箱取出的', tempWordRoom: '常温',
+        manyEggsNote: (n) => `（一次煮 ${n} 颗建议用宽口深锅多放水，确保鸡蛋单层铺开，下蛋后尽快恢复微沸。）`,
+        toastTestSound: '已播放提示音，时间到将会持续响铃提醒',
+        toastMuted: '已静音（时间到仍会弹窗提醒）',
+        toastUnmuted: '已开启提示音',
+        toastNotifUnsupported: '当前环境不支持系统通知，时间到会响铃并弹窗提醒',
+        toastNotifAlready: '系统通知已开启',
+        toastNotifOk: '系统通知开启成功！',
+        toastNotifDenied: '未开启系统通知，时间到仍会响铃并弹窗提醒',
+        toastReset: '已重置当前步骤与计时器',
+        toastNextStarted: '已自动开始下一步计时',
+        presets: {
+          onsen: {
+            name: '温泉蛋', shortDesc: '蛋白如豆花，蛋黄流心',
+            desc: '蛋白呈嫩滑半透明豆花状，蛋黄浓稠流心，适合搭配酱油、乌冬面或盖饭。',
+            method: '关火焖煮法',
+            tip: '温泉蛋最关键的是水温（约 68–70°C）。沸水兑入常温水后盖紧锅盖焖煮，效果最稳定。',
+            steps: {
+              prep: (ctx) => ({ title: '烧水并准备降温冷水', detail: `在锅中倒入约 ${ctx.boilLabel} 清水（${ctx.count} 颗蛋需确保水量充足并完全没过），大火烧至沸腾。同时准备一碗常温水备用。` }),
+              drop: (ctx) => ({ title: '关火兑冷水，轻放鸡蛋', detail: `水沸腾后立即关火，倒入约 ${ctx.coolWaterMl}ml 常温水将水温降至约 70°C。用勺子将 ${ctx.count} 颗${ctx.tempWord}鸡蛋轻轻放入锅中，盖紧锅盖。` }),
+              cook: () => ({ title: '加盖静置焖煮', detail: '全程保持关火并盖着锅盖，不要中途掀盖，让余温缓慢均匀加热蛋黄与蛋白。', doneHint: '温泉蛋焖煮完成！请立即捞出放入冷水中稍微降温定型。' }),
+              cool: () => ({ title: '冷水定型降温', detail: '将鸡蛋捞出浸入冷水中静置降温，之后轻轻磕开即可享用滑嫩温泉蛋。', doneHint: '降温完成！磕开鸡蛋淋上一点日式酱油或柴鱼汁即可开动。' })
+            }
           },
-          {
-            id: 'drop',
-            title: '关火兑冷水，轻放鸡蛋',
-            detail: `水沸腾后立即关火，倒入约 ${coolWaterMl}ml 常温水将水温降至约 70°C。用勺子将 ${count} 颗${temp === 'fridge' ? '刚从冰箱取出的' : '常温'}鸡蛋轻轻放入锅中，盖紧锅盖。`,
-            timed: false
+          runny: {
+            name: '流心溏心蛋', shortDesc: '蛋白凝固，蛋黄全流心',
+            desc: '蛋白刚刚完全凝固且柔嫩，切开后金黄蛋黄会缓缓流出，适合蘸面包或拌饭。',
+            method: '沸水下锅',
+            tip: '流心蛋对时间非常敏感，时间一到务必立刻捞出过冰水，否则余温会让蛋黄继续变熟。',
+            steps: {
+              boil: () => ({ title: '烧开足量清水', detail: '锅中加水（水位高出鸡蛋至少 2cm），大火烧至完全沸腾；同时备好一碗冰水或凉水。' }),
+              drop: (ctx) => ({ title: '转中小火微沸，轻放鸡蛋', detail: `转中小火保持水面微微冒小泡，用漏勺托着${ctx.tempWord}鸡蛋缓缓放入锅中，防止破壳。` }),
+              cook: () => ({ title: '中小火微沸煮制', detail: '保持水面微沸不剧烈翻滚。点击下方开始计时，时间一到立刻捞出！', doneHint: '流心溏心蛋煮好啦！请立刻捞出投入冰水/冷水中止熟！' }),
+              cool: () => ({ title: '冰水急速降温', detail: '迅速捞出浸入冰水或流动冷水中彻底冷却，既能瞬间止熟，又非常好剥壳。', doneHint: '冷却完成！轻轻敲碎蛋壳，从钝端开始剥最完整。' })
+            }
           },
-          {
-            id: 'cook',
-            title: '加盖静置焖煮',
-            detail: '全程保持关火并盖着锅盖，不要中途掀盖，让余温缓慢均匀加热蛋黄与蛋白。',
-            timed: true,
-            durationSec: cookSec,
-            doneHint: '温泉蛋焖煮完成！请立即捞出放入冷水中稍微降温定型。'
+          jammy: {
+            name: '拉面溏心蛋', shortDesc: '蛋黄膏状微流心，最百搭',
+            desc: '蛋白Q弹嫩滑，蛋黄外圈微凝、中心呈晶莹软糯的半流心膏状，日式拉面标配。',
+            method: '沸水下锅',
+            tip: '如果想做卤溏心蛋，剥壳后放入酱油、味醂、水（1:1:3）调成的料汁中冷藏浸泡 6–12 小时即可入味。',
+            steps: {
+              boil: () => ({ title: '烧开清水并备冰水', detail: '锅中倒入足量水大火烧开，准备一碗冰水（或在冷水里加几块冰块）。' }),
+              drop: (ctx) => ({ title: '微沸下锅防裂', detail: `水沸后转中小火，用勺子将${ctx.tempWord}鸡蛋轻轻滑入水中，前 1 分钟轻柔搅动水流让蛋黄居中。` }),
+              cook: () => ({ title: '精准微沸煮制', detail: '保持中小火微沸，不盖锅盖。点击下方开始计时。', doneHint: '拉面溏心蛋煮制时间到！请立即捞出放入冰水降温！' }),
+              cool: () => ({ title: '冰水浸泡降温', detail: '立即捞出泡入冰水/冷水中，让蛋白收缩与蛋壳分离，剥出来光滑不破皮。', doneHint: '冰水降温完成！可以剥壳直接享用或切半配面啦。' })
+            }
           },
-          {
-            id: 'cool',
-            title: '冷水定型降温',
-            detail: '将鸡蛋捞出浸入冷水中静置降温，之后轻轻磕开即可享用滑嫩温泉蛋。',
-            timed: true,
-            durationSec: coolSec,
-            doneHint: '降温完成！磕开鸡蛋淋上一点日式酱油或柴鱼汁即可开动。'
+          medium: {
+            name: '软心半熟蛋', shortDesc: '蛋黄绵密湿润不噎人',
+            desc: '蛋白紧实有弹性，蛋黄全部凝固但中心依然湿润绵密，非常适合做沙拉、三明治或轻食。',
+            method: '沸水下锅',
+            tip: '这个熟度既有蛋黄香气又不会干噎，切块做蛋沙拉时不容易散碎，口感刚刚好。',
+            steps: {
+              boil: () => ({ title: '大火烧开清水', detail: '锅中加水没过鸡蛋高度，大火烧至沸腾。' }),
+              drop: (ctx) => ({ title: '中小火轻轻下蛋', detail: `转中小火微沸，用漏勺将${ctx.tempWord}鸡蛋慢慢放入锅中。` }),
+              cook: () => ({ title: '中小火稳定煮制', detail: '维持微微沸腾状态煮至时间结束。', doneHint: '软心半熟蛋煮好了！请捞出浸入冷水降温。' }),
+              cool: () => ({ title: '冷水冷却去壳', detail: '捞出泡入冷水冷却，防止余温让蛋黄过干，同时方便剥壳。', doneHint: '冷却完毕！可以轻松剥壳切开享用啦。' })
+            }
+          },
+          hard: {
+            name: '全熟水煮蛋', shortDesc: '蛋白紧实，蛋黄松软熟透',
+            desc: '蛋白紧实弹牙，蛋黄完全熟透呈金黄粉糯质地，不发青、不过老，经典营养早餐蛋。',
+            method: '沸水下锅',
+            tip: '全熟蛋不要煮超过 13 分钟，且出锅后一定要过冷水，这样蛋黄外圈才不会出现暗绿色。',
+            steps: {
+              boil: () => ({ title: '烧开足量清水', detail: '锅中加水完全没过鸡蛋，大火烧至沸腾。' }),
+              drop: (ctx) => ({ title: '转中小火轻放鸡蛋', detail: `调至中小火微沸，用漏勺把${ctx.tempWord}鸡蛋轻放入锅。` }),
+              cook: () => ({ title: '微沸煮至全熟', detail: '保持温和微沸煮制，避免剧烈翻滚撞裂蛋壳。', doneHint: '全熟水煮蛋煮好啦！请捞出过冷水降温，避免蛋黄发青。' }),
+              cool: () => ({ title: '冷水彻底降温', detail: '浸入冷水中冷却，敲裂剥壳后表面光滑不粘壳。', doneHint: '全熟水煮蛋已完成降温，可以剥壳享用啦！' })
+            }
           }
-        ];
         }
       },
-      {
-        id: 'runny',
-        name: '流心溏心蛋',
-        shortDesc: '蛋白凝固，蛋黄全流心',
-        desc: '蛋白刚刚完全凝固且柔嫩，切开后金黄蛋黄会缓缓流出，适合蘸面包或拌饭。',
-        methodBadge: '沸水下锅',
-        yolkColor: '#F59E0B',
-        yolkInner: '#FDE047',
-        whiteOpacity: 0.94,
-        yolkRadius: 10,
-        cookSec: { fridge: 6 * 60, room: 5 * 60 },
-        coolSec: 3 * 60,
-        tip: '流心蛋对时间非常敏感，时间一到务必立刻捞出过冰水，否则余温会让蛋黄继续变熟。',
-        buildSteps: (temp, cookSec, coolSec) => [
-          {
-            id: 'boil',
-            title: '烧开足量清水',
-            detail: '锅中加水（水位高出鸡蛋至少 2cm），大火烧至完全沸腾；同时备好一碗冰水或凉水。',
-            timed: false
+
+      en: {
+        dir: 'ltr', htmlLang: 'en',
+        pageTitle: 'Perfect Egg Timer · Doneness Calculator & Step Timer',
+        appTitle: 'Perfect Egg Timer',
+        appSubtitle: 'Exact cooking times by egg temp, count & doneness with step alarms',
+        sounds: { chime: '🔔 Crisp Chime', beep: '⏱️ Classic Beep', melody: '🎵 Soft Melody' },
+        testSound: 'Test',
+        step1Heading: 'Egg Starting Temperature',
+        fridgeTitle: 'From Fridge', fridgeSub: '~4°C · Chilled straight from fridge',
+        roomTitle: 'Room Temp', roomSub: '~22°C · Stored at room temp',
+        sizeLabel: 'Egg Size (Optional)',
+        sizes: { small: 'Small <53g', medium: 'Medium 53–63g', large: 'Large >63g' },
+        countLabel: 'Number of Eggs',
+        countUnit: (n) => `${n} ${n === 1 ? 'egg' : 'eggs'}`,
+        tempDiffFridge: (d) => `Fridge eggs take +${d} longer than room temp`,
+        tempDiffRoom: (d) => `Room temp eggs take ${d} less than fridge`,
+        countHintOnsenAdd: (l, s) => `Water scaled to ${l}, plus +${s}s steeping time`,
+        countHintOnsen: (n, l) => `Water scaled for ${n} eggs (${l} boiling water)`,
+        countHintFridgeAdd: (s) => `Extra cold eggs cool the water: +${s}s added`,
+        countHintRoomMany: 'Use plenty of water for multiple room-temp eggs; no extra time needed',
+        countHintDefault: '1–4 boiled eggs need no extra time with ample water',
+        step2Heading: 'Choose Desired Doneness',
+        step2Hint: 'Tap to recalculate steps & timing',
+        summaryTimeLabel: 'Core Cooking Time',
+        step3Heading: 'Steps & Built-in Timers',
+        resetAll: 'Reset',
+        notifEnable: '🔔 Enable Notifications',
+        notifEnabled: '✅ Notifications On',
+        notifDenied: '🔕 Blocked (Alarm Still Rings)',
+        notifFallback: '🔔 In-Page Alarm Active',
+        prepBadge: 'Prep Step', timedBadge: '⏱ Timed Step',
+        statusRunning: 'Running...', statusPaused: 'Paused', statusDone: 'Done',
+        statusSuggested: (d) => `Recommended: ${d}`,
+        btnStart: '▶ Start Timer', btnPause: '⏸ Pause', btnResume: '▶ Resume', btnRestart: '↻ Restart',
+        btnReset: 'Reset',
+        adjustLabel: 'Fine-tune:', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'Pause', floatingResume: 'Resume', floatingJump: 'View Step',
+        stepPrefix: (n, t) => `Step ${n}: ${t}`,
+        stepShort: (n, t) => `Step ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · Time's Up!`,
+        timeUpTab: (name) => `🔔 Time's Up! - ${name}`,
+        stopAlarm: 'Got it, Stop Alarm',
+        stopAndNext: (t, mmss) => `Stop & Start "${t}" (${mmss})`,
+        tipPrefix: 'Pro Tip: ',
+        fmtMin: (m) => `${m} min`,
+        fmtMinSec: (m, s) => `${m}m ${s}s`,
+        tempWordFridge: 'chilled', tempWordRoom: 'room-temp',
+        manyEggsNote: (n) => ` (For ${n} eggs, use a wide pot with extra water so they sit in one layer and return to a simmer quickly.)`,
+        toastTestSound: 'Sound tested — alarm will ring continuously when time is up',
+        toastMuted: 'Muted (visual popup will still alert you)',
+        toastUnmuted: 'Alarm sound enabled',
+        toastNotifUnsupported: 'System notifications unavailable here; sound & popup alerts will still work',
+        toastNotifAlready: 'System notifications are already enabled',
+        toastNotifOk: 'System notifications enabled!',
+        toastNotifDenied: 'Notifications not granted; sound & popup alerts will still work',
+        toastReset: 'Progress & timers reset',
+        toastNextStarted: 'Started next step timer',
+        presets: {
+          onsen: {
+            name: 'Onsen Egg', shortDesc: 'Silky custard white, runny yolk',
+            desc: 'Delicate tofu-like egg white with a rich, velvety runny yolk. Ideal for ramen, udon, or rice bowls.',
+            method: 'Off-Heat Steep',
+            tip: 'Target ~68–70°C water by adding room-temp water to boiling water, then keep the lid tightly closed.',
+            steps: {
+              prep: (ctx) => ({ title: 'Boil water & prep cool water', detail: `Bring ${ctx.boilLabel} of water to a rolling boil (enough to submerge all ${ctx.count} eggs). Prepare a bowl of cool water.` }),
+              drop: (ctx) => ({ title: 'Turn off heat, temper & add eggs', detail: `Turn off heat and stir in ${ctx.coolWaterMl}ml room-temp water (~70°C). Gently lower ${ctx.count} ${ctx.tempWord} eggs with a spoon and cover tightly.` }),
+              cook: () => ({ title: 'Covered off-heat steep', detail: 'Keep the heat off and the lid closed—do not peek—so gentle residual heat sets the egg evenly.', doneHint: 'Onsen steep complete! Transfer eggs to cool water briefly to set.' }),
+              cool: () => ({ title: 'Brief cool-water rest', detail: 'Place eggs in cool water to stop cooking, then crack open directly over your dish.', doneHint: 'Ready! Crack open and serve with soy sauce or dashi.' })
+            }
           },
-          {
-            id: 'drop',
-            title: '转中小火微沸，轻放鸡蛋',
-            detail: `转中小火保持水面微微冒小泡，用漏勺托着${temp === 'fridge' ? '冰箱冷藏' : '常温'}鸡蛋缓缓放入锅中，防止温差或碰撞导致破壳。`,
-            timed: false
+          runny: {
+            name: 'Runny Soft-Boiled', shortDesc: 'Set white, fully liquid yolk',
+            desc: 'Tender, just-set white with a bright, fully liquid golden yolk—perfect for dipping toast or topping rice.',
+            method: 'Boiling Water',
+            tip: 'Timing is critical: move immediately to ice water when the alarm rings so residual heat does not overcook the yolk.',
+            steps: {
+              boil: () => ({ title: 'Boil plenty of water', detail: 'Fill a pot with enough water to cover eggs by at least 2cm and bring to a boil. Prepare an ice bath.' }),
+              drop: (ctx) => ({ title: 'Simmer & gently lower eggs', detail: `Reduce to a gentle simmer and slowly lower your ${ctx.tempWord} eggs in with a slotted spoon to prevent cracking.` }),
+              cook: () => ({ title: 'Gentle simmer', detail: 'Keep at a steady gentle simmer (no violent bubbles). Press Start below!', doneHint: 'Soft-boiled eggs are done! Transfer immediately to ice water!' }),
+              cool: () => ({ title: 'Ice bath chill', detail: 'Submerge in ice water right away to halt cooking and make peeling effortless.', doneHint: 'Chilled! Gently tap and peel starting from the wider end.' })
+            }
           },
-          {
-            id: 'cook',
-            title: '中小火微沸煮制',
-            detail: '保持水面微沸不剧烈翻滚。点击下方开始计时，时间一到立刻捞出！',
-            timed: true,
-            durationSec: cookSec,
-            doneHint: '流心溏心蛋煮好啦！请立刻捞出投入冰水/冷水中止熟！'
+          jammy: {
+            name: 'Jammy Ramen Egg', shortDesc: 'Custardy, jammy golden center',
+            desc: 'Springy white with a luscious, jammy semi-set yolk—the classic Japanese ramen egg texture.',
+            method: 'Boiling Water',
+            tip: 'For marinated ajitama eggs, soak peeled eggs in a 1:1:3 mix of soy sauce, mirin, and water for 6–12 hours in the fridge.',
+            steps: {
+              boil: () => ({ title: 'Boil water & prep ice bath', detail: 'Bring a pot of water to a full boil and prepare a bowl of ice water.' }),
+              drop: (ctx) => ({ title: 'Lower eggs gently', detail: `Lower to a gentle simmer and slide in ${ctx.tempWord} eggs with a spoon. Stir gently for the first minute to center yolks.` }),
+              cook: () => ({ title: 'Simmer uncovered', detail: 'Maintain a steady gentle simmer uncovered until the timer rings.', doneHint: 'Jammy eggs are ready! Move straight into the ice bath!' }),
+              cool: () => ({ title: 'Ice water chill', detail: 'Soak immediately in ice water so the white contracts from the shell for clean peeling.', doneHint: 'Cooled! Peel and slice in half to enjoy.' })
+            }
           },
-          {
-            id: 'cool',
-            title: '冰水急速降温',
-            detail: '迅速捞出浸入冰水或流动冷水中彻底冷却，既能瞬间停止余温加热，又超级好剥壳。',
-            timed: true,
-            durationSec: coolSec,
-            doneHint: '冷却完成！轻轻敲碎蛋壳，从钝端（气室）开始剥最完整。'
+          medium: {
+            name: 'Medium-Boiled', shortDesc: 'Creamy set yolk, never chalky',
+            desc: 'Firm, tender white with a fully set yet moist and creamy yolk—ideal for salads and sandwiches.',
+            method: 'Boiling Water',
+            tip: 'Holds its shape nicely when diced for egg salad without turning dry or crumbly.',
+            steps: {
+              boil: () => ({ title: 'Bring water to a boil', detail: 'Fill pot with enough water to cover the eggs and bring to a boil.' }),
+              drop: (ctx) => ({ title: 'Gently add eggs', detail: `Reduce to a gentle simmer and lower ${ctx.tempWord} eggs in carefully.` }),
+              cook: () => ({ title: 'Steady gentle simmer', detail: 'Simmer steadily until the timer completes.', doneHint: 'Medium-boiled eggs are done! Move to cold water to cool.' }),
+              cool: () => ({ title: 'Cold water bath', detail: 'Cool in cold water to prevent overcooking and ease peeling.', doneHint: 'Ready to peel and slice!' })
+            }
+          },
+          hard: {
+            name: 'Hard-Boiled', shortDesc: 'Firm white, fluffy set yolk',
+            desc: 'Firm, bouncy white with a fully cooked, bright yellow fluffy yolk—no gray-green ring.',
+            method: 'Boiling Water',
+            tip: 'Avoid boiling past 13 minutes and always chill in cold water to prevent a greenish ring around the yolk.',
+            steps: {
+              boil: () => ({ title: 'Boil plenty of water', detail: 'Cover eggs generously with water in a pot and bring to a full boil.' }),
+              drop: (ctx) => ({ title: 'Lower eggs at a simmer', detail: `Reduce to a gentle simmer and gently place ${ctx.tempWord} eggs into the pot.` }),
+              cook: () => ({ title: 'Simmer until fully set', detail: 'Maintain a gentle simmer so eggs do not bounce and crack.', doneHint: 'Hard-boiled eggs are done! Chill in cold water right away.' }),
+              cool: () => ({ title: 'Thorough cold bath', detail: 'Submerge in cold water until easy to handle, then tap and peel cleanly.', doneHint: 'All done! Peel and enjoy your hard-boiled eggs.' })
+            }
           }
-        ]
+        }
       },
-      {
-        id: 'jammy',
-        name: '拉面溏心蛋',
-        shortDesc: '蛋黄膏状微流心，最百搭',
-        desc: '蛋白Q弹嫩滑，蛋黄外圈微凝、中心呈晶莹软糯的半流心膏状，日式拉面标配。',
-        methodBadge: '沸水下锅',
-        yolkColor: '#EA580C',
-        yolkInner: '#F59E0B',
-        whiteOpacity: 1,
-        yolkRadius: 9.8,
-        cookSec: { fridge: 7 * 60, room: 6 * 60 },
-        coolSec: 3 * 60,
-        tip: '如果想做卤溏心蛋，剥壳后放入酱油、味醂、水（1:1:3）调成的料汁中冷藏浸泡 6–12 小时即可入味。',
-        buildSteps: (temp, cookSec, coolSec) => [
-          {
-            id: 'boil',
-            title: '烧开清水并备冰水',
-            detail: '锅中倒入足量水大火烧开，准备一碗冰水（或在冷水里加几块冰块）。',
-            timed: false
+
+      es: {
+        dir: 'ltr', htmlLang: 'es',
+        pageTitle: 'Temporizador de Huevos · Punto Exacto y Pasos',
+        appTitle: 'Temporizador de Huevos',
+        appSubtitle: 'Tiempo exacto según temperatura, cantidad y punto de cocción',
+        sounds: { chime: '🔔 Campana', beep: '⏱️ Pitido', melody: '🎵 Melodía' },
+        testSound: 'Probar',
+        step1Heading: 'Temperatura inicial del huevo',
+        fridgeTitle: 'De la nevera', fridgeSub: '~4°C · Recién sacado',
+        roomTitle: 'Temp. ambiente', roomSub: '~22°C · A temperatura ambiente',
+        sizeLabel: 'Tamaño del huevo (opcional)',
+        sizes: { small: 'Pequeño <53g', medium: 'Mediano 53–63g', large: 'Grande >63g' },
+        countLabel: 'Cantidad de huevos',
+        countUnit: (n) => `${n} ${n === 1 ? 'huevo' : 'huevos'}`,
+        tempDiffFridge: (d) => `Fríos tardan +${d} más que a temp. ambiente`,
+        tempDiffRoom: (d) => `A temp. ambiente tardan ${d} menos`,
+        countHintOnsenAdd: (l, s) => `Agua ajustada a ${l} y +${s}s de reposo`,
+        countHintOnsen: (n, l) => `Agua ajustada para ${n} huevos (${l} hirviendo)`,
+        countHintFridgeAdd: (s) => `Varios huevos fríos bajan el calor: +${s}s`,
+        countHintRoomMany: 'Usa abundante agua; no hace falta tiempo extra',
+        countHintDefault: '1–4 huevos hervidos no requieren tiempo extra',
+        step2Heading: 'Elige el punto deseado',
+        step2Hint: 'Toca para recalcular pasos y tiempos',
+        summaryTimeLabel: 'Tiempo de cocción',
+        step3Heading: 'Pasos y temporizadores',
+        resetAll: 'Reiniciar',
+        notifEnable: '🔔 Activar avisos', notifEnabled: '✅ Avisos activos',
+        notifDenied: '🔕 Bloqueado (sonará alarma)', notifFallback: '🔔 Alarma en página',
+        prepBadge: 'Preparación', timedBadge: '⏱ Con tiempo',
+        statusRunning: 'En curso...', statusPaused: 'Pausado', statusDone: 'Listo',
+        statusSuggested: (d) => `Recomendado: ${d}`,
+        btnStart: '▶ Iniciar', btnPause: '⏸ Pausar', btnResume: '▶ Reanudar', btnRestart: '↻ Repetir',
+        btnReset: 'Reiniciar',
+        adjustLabel: 'Ajustar:', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'Pausar', floatingResume: 'Seguir', floatingJump: 'Ver paso',
+        stepPrefix: (n, t) => `Paso ${n}: ${t}`,
+        stepShort: (n, t) => `Paso ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · ¡Tiempo cumplido!`,
+        timeUpTab: (name) => `🔔 ¡Listo! - ${name}`,
+        stopAlarm: 'Entendido, apagar alarma',
+        stopAndNext: (t, mmss) => `Apagar e iniciar "${t}" (${mmss})`,
+        tipPrefix: 'Consejo: ',
+        fmtMin: (m) => `${m} min`,
+        fmtMinSec: (m, s) => `${m}m ${s}s`,
+        tempWordFridge: 'fríos', tempWordRoom: 'a temperatura ambiente',
+        manyEggsNote: (n) => ` (Para ${n} huevos usa una olla ancha con bastante agua en una sola capa.)`,
+        toastTestSound: 'Sonido probado: sonará al terminar el tiempo',
+        toastMuted: 'Silenciado (verás el aviso en pantalla)',
+        toastUnmuted: 'Sonido activado',
+        toastNotifUnsupported: 'Sin notificaciones del sistema; la alarma sonora seguirá funcionando',
+        toastNotifAlready: 'Notificaciones ya activadas',
+        toastNotifOk: '¡Notificaciones activadas!',
+        toastNotifDenied: 'Notificaciones denegadas; la alarma sonora seguirá funcionando',
+        toastReset: 'Progreso y temporizadores reiniciados',
+        toastNextStarted: 'Siguiente temporizador iniciado',
+        presets: {
+          onsen: {
+            name: 'Huevo Onsen', shortDesc: 'Clara sedosa, yema líquida',
+            desc: 'Clara suave tipo flan y yema cremosa líquida, ideal para ramen o arroz.',
+            method: 'Infusión sin fuego',
+            tip: 'Mantén el agua cerca de 68–70°C mezclando agua hirviendo y agua fresca con la tapa cerrada.',
+            steps: {
+              prep: (ctx) => ({ title: 'Hervir agua y preparar agua fría', detail: `Hierve ${ctx.boilLabel} de agua (suficiente para cubrir ${ctx.count} huevos) y prepara un bol con agua fresca.` }),
+              drop: (ctx) => ({ title: 'Apagar fuego, templar y añadir huevos', detail: `Apaga el fuego, añade ${ctx.coolWaterMl}ml de agua ambiente (~70°C), coloca ${ctx.count} huevos ${ctx.tempWord} con cuchara y tapa bien.` }),
+              cook: () => ({ title: 'Reposar tapado sin fuego', detail: 'Mantén la olla tapada y apagada sin destapar para cocción uniforme.', doneHint: '¡Huevo Onsen listo! Pásalo a agua fría brevemente.' }),
+              cool: () => ({ title: 'Enfriar ligeramente', detail: 'Sumerge en agua fresca para estabilizar y luego ábrelo sobre tu plato.', doneHint: '¡Listo para servir!' })
+            }
           },
-          {
-            id: 'drop',
-            title: '微沸下锅防裂',
-            detail: `水沸后转中小火，用勺子将${temp === 'fridge' ? '刚从冰箱拿出的' : '常温'}鸡蛋轻轻滑入水中，前 1 分钟可轻柔搅动水流让蛋黄居中。`,
-            timed: false
+          runny: {
+            name: 'Pasado por agua', shortDesc: 'Clara hecha, yema muy líquida',
+            desc: 'Clara tierna recién cuajada y yema dorada completamente líquida.',
+            method: 'Agua hirviendo',
+            tip: 'Pásalos al instante a agua con hielo para frenar la cocción.',
+            steps: {
+              boil: () => ({ title: 'Hervir abundante agua', detail: 'Hierve agua suficiente para cubrir los huevos y prepara un bol con agua y hielo.' }),
+              drop: (ctx) => ({ title: 'Bajar a fuego suave y meter huevos', detail: `Mantén hervor suave y sumerge suavemente los huevos ${ctx.tempWord} con una cuchara.` }),
+              cook: () => ({ title: 'Cocción a hervor suave', detail: 'Mantén burbujeo suave sin tapar. Pulsa Iniciar.', doneHint: '¡Listos! Pásalos de inmediato al agua con hielo.' }),
+              cool: () => ({ title: 'Baño de hielo', detail: 'Enfría de golpe para detener la cocción y pelar fácilmente.', doneHint: '¡Enfriados! Pélalos desde el extremo más ancho.' })
+            }
           },
-          {
-            id: 'cook',
-            title: '精准微沸煮制',
-            detail: '保持中小火微沸，不盖锅盖。点击下方开始计时。',
-            timed: true,
-            durationSec: cookSec,
-            doneHint: '拉面溏心蛋煮制时间到！请立即捞出放入冰水降温！'
+          jammy: {
+            name: 'Huevo Mollet / Ramen', shortDesc: 'Yema melosa semilíquida',
+            desc: 'Clara firme y elástica con yema melosa tipo mermelada, perfecta para ramen.',
+            method: 'Agua hirviendo',
+            tip: 'Puedes marinarlos en salsa de soja y mirin 6–12 horas en nevera.',
+            steps: {
+              boil: () => ({ title: 'Hervir agua y preparar hielo', detail: 'Hierve suficiente agua y prepara un recipiente con agua helada.' }),
+              drop: (ctx) => ({ title: 'Sumergir suavemente', detail: `Reduce a hervor suave y baja los huevos ${ctx.tempWord} con cuchara.` }),
+              cook: () => ({ title: 'Cocinar a fuego medio-bajo', detail: 'Mantén hervor constante suave sin tapar.', doneHint: '¡Punto meloso listo! Al agua con hielo de inmediato.' }),
+              cool: () => ({ title: 'Enfriar en agua helada', detail: 'Deja enfriar para que la cáscara se desprenda limpia.', doneHint: '¡Listos para pelar y cortar!' })
+            }
           },
-          {
-            id: 'cool',
-            title: '冰水浸泡降温',
-            detail: '立即捞出泡入冰水/冷水中，让蛋白收缩与蛋壳分离，剥出来光滑不破皮。',
-            timed: true,
-            durationSec: coolSec,
-            doneHint: '冰水降温完成！可以剥壳直接享用或切半配面啦。'
+          medium: {
+            name: 'Huevo Semiduro', shortDesc: 'Yema cremosa sin resecar',
+            desc: 'Clara firme y yema totalmente cuajada pero húmeda y cremosa, ideal para ensaladas.',
+            method: 'Agua hirviendo',
+            tip: 'Perfecto para sándwiches y ensaladas porque no se desmorona ni queda seco.',
+            steps: {
+              boil: () => ({ title: 'Hervir agua', detail: 'Lleva a ebullición agua suficiente para cubrir los huevos.' }),
+              drop: (ctx) => ({ title: 'Colocar los huevos', detail: `Baja a hervor suave e introduce los huevos ${ctx.tempWord} con cuidado.` }),
+              cook: () => ({ title: 'Cocer a hervor suave', detail: 'Mantén hervor suave hasta que suene el aviso.', doneHint: '¡Cocción terminada! Pásalos a agua fría.' }),
+              cool: () => ({ title: 'Enfriar en agua fría', detail: 'Sumerge en agua fría para pelar fácilmente.', doneHint: '¡Listos para disfrutar!' })
+            }
+          },
+          hard: {
+            name: 'Huevo Duro', shortDesc: 'Clara firme, yema bien cocida',
+            desc: 'Clara firme y yema completamente cocida, amarilla y suave, sin borde verdoso.',
+            method: 'Agua hirviendo',
+            tip: 'No excedas los 13 minutos y enfría siempre en agua fría para evitar el halo verde.',
+            steps: {
+              boil: () => ({ title: 'Hervir abundante agua', detail: 'Cubre bien los huevos con agua y lleva a ebullición.' }),
+              drop: (ctx) => ({ title: 'Introducir los huevos', detail: `Baja a hervor suave y coloca los huevos ${ctx.tempWord} suavemente.` }),
+              cook: () => ({ title: 'Cocer hasta punto duro', detail: 'Mantén hervor suave para evitar que choquen y se rompan.', doneHint: '¡Huevos duros listos! Enfríalos en agua fría.' }),
+              cool: () => ({ title: 'Enfriamiento completo', detail: 'Deja en agua fría para un pelado limpio y rápido.', doneHint: '¡Listos para pelar y servir!' })
+            }
           }
-        ]
+        }
       },
-      {
-        id: 'medium',
-        name: '软心半熟蛋',
-        shortDesc: '蛋黄绵密湿润不噎人',
-        desc: '蛋白紧实有弹性，蛋黄全部凝固但中心依然湿润绵密，非常适合做沙拉、三明治或轻食。',
-        methodBadge: '沸水下锅',
-        yolkColor: '#F59E0B',
-        yolkInner: '#FBBF24',
-        whiteOpacity: 1,
-        yolkRadius: 9.5,
-        cookSec: { fridge: 9 * 60, room: 8 * 60 },
-        coolSec: 3 * 60,
-        tip: '这个熟度既有蛋黄的香气又不会干噎，切块做蛋沙拉时不容易散碎，口感刚刚好。',
-        buildSteps: (temp, cookSec, coolSec) => [
-          {
-            id: 'boil',
-            title: '大火烧开清水',
-            detail: '锅中加水没过鸡蛋高度，大火烧至沸腾。',
-            timed: false
+
+      fr: {
+        dir: 'ltr', htmlLang: 'fr',
+        pageTitle: 'Minuteur d’Œufs Parfaits · Cuisson & Étapes',
+        appTitle: 'Minuteur d’Œufs Parfaits',
+        appSubtitle: 'Temps précis selon la température, le nombre et la cuisson',
+        sounds: { chime: '🔔 Carillon', beep: '⏱️ Bip', melody: '🎵 Mélodie' },
+        testSound: 'Tester',
+        step1Heading: 'Température initiale des œufs',
+        fridgeTitle: 'Sortis du frigo', fridgeSub: '~4°C · Froids du réfrigérateur',
+        roomTitle: 'Temp. ambiante', roomSub: '~22°C · À température ambiante',
+        sizeLabel: 'Calibre (optionnel)',
+        sizes: { small: 'Petit <53g', medium: 'Moyen 53–63g', large: 'Gros >63g' },
+        countLabel: 'Nombre d’œufs',
+        countUnit: (n) => `${n} ${n === 1 ? 'œuf' : 'œufs'}`,
+        tempDiffFridge: (d) => `Œufs froids : +${d} par rapport à temp. ambiante`,
+        tempDiffRoom: (d) => `Temp. ambiante : ${d} de moins que du frigo`,
+        countHintOnsenAdd: (l, s) => `Eau ajustée à ${l} et +${s}s d’infusion`,
+        countHintOnsen: (n, l) => `Eau ajustée pour ${n} œufs (${l} bouillante)`,
+        countHintFridgeAdd: (s) => `Plusieurs œufs froids refroidissent l’eau : +${s}s`,
+        countHintRoomMany: 'Utilisez assez d’eau ; aucun temps supplémentaire requis',
+        countHintDefault: '1–4 œufs bouillis ne nécessitent pas de temps en plus',
+        step2Heading: 'Choisissez la cuisson',
+        step2Hint: 'Cliquez pour recalculer les étapes',
+        summaryTimeLabel: 'Temps de cuisson',
+        step3Heading: 'Étapes et minuteurs',
+        resetAll: 'Réinitialiser',
+        notifEnable: '🔔 Activer notifications', notifEnabled: '✅ Notifications actives',
+        notifDenied: '🔕 Bloqué (alarme active)', notifFallback: '🔔 Alarme intégrée',
+        prepBadge: 'Préparation', timedBadge: '⏱ Minuteur',
+        statusRunning: 'En cours...', statusPaused: 'En pause', statusDone: 'Terminé',
+        statusSuggested: (d) => `Conseillé : ${d}`,
+        btnStart: '▶ Démarrer', btnPause: '⏸ Pause', btnResume: '▶ Reprendre', btnRestart: '↻ Relancer',
+        btnReset: 'Reset',
+        adjustLabel: 'Ajuster :', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'Pause', floatingResume: 'Reprendre', floatingJump: 'Voir étape',
+        stepPrefix: (n, t) => `Étape ${n} : ${t}`,
+        stepShort: (n, t) => `Étape ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · C’est prêt !`,
+        timeUpTab: (name) => `🔔 Prêt ! - ${name}`,
+        stopAlarm: 'Compris, arrêter l’alarme',
+        stopAndNext: (t, mmss) => `Arrêter & lancer « ${t} » (${mmss})`,
+        tipPrefix: 'Astuce : ',
+        fmtMin: (m) => `${m} min`,
+        fmtMinSec: (m, s) => `${m}m ${s}s`,
+        tempWordFridge: 'froids', tempWordRoom: 'à température ambiante',
+        manyEggsNote: (n) => ` (Pour ${n} œufs, utilisez une grande casserole sur une seule couche.)`,
+        toastTestSound: 'Son testé : l’alarme sonnera à la fin du temps',
+        toastMuted: 'Son coupé (alerte visuelle active)',
+        toastUnmuted: 'Son activé',
+        toastNotifUnsupported: 'Notifications indisponibles ; l’alarme sonore reste active',
+        toastNotifAlready: 'Notifications déjà activées',
+        toastNotifOk: 'Notifications activées !',
+        toastNotifDenied: 'Notifications refusées ; l’alarme sonore reste active',
+        toastReset: 'Progression et minuteurs réinitialisés',
+        toastNextStarted: 'Minuteur suivant démarré',
+        presets: {
+          onsen: {
+            name: 'Œuf Onsen', shortDesc: 'Blanc soyeux, jaune coulant',
+            desc: 'Blanc fondant façon flan et jaune crémeux coulant, parfait sur ramen ou riz.',
+            method: 'Hors du feu',
+            tip: 'Visez 68–70°C en ajoutant de l’eau fraîche à l’eau bouillante, couvercle fermé.',
+            steps: {
+              prep: (ctx) => ({ title: 'Faire bouillir l’eau', detail: `Portez ${ctx.boilLabel} d’eau à ébullition pour ${ctx.count} œufs et préparez un bol d’eau fraîche.` }),
+              drop: (ctx) => ({ title: 'Couper le feu et plonger les œufs', detail: `Coupez le feu, ajoutez ${ctx.coolWaterMl}ml d’eau tempérée (~70°C), déposez ${ctx.count} œufs ${ctx.tempWord} et couvrez.` }),
+              cook: () => ({ title: 'Infusion à couvert', detail: 'Laissez reposer hors du feu sans ouvrir le couvercle.', doneHint: 'Infusion terminée ! Passez les œufs à l’eau fraîche.' }),
+              cool: () => ({ title: 'Refroidissement doux', detail: 'Plongez brièvement dans l’eau fraîche puis cassez sur votre plat.', doneHint: 'Prêt à déguster !' })
+            }
           },
-          {
-            id: 'drop',
-            title: '中小火轻轻下蛋',
-            detail: `转中小火微沸，用漏勺将${temp === 'fridge' ? '冰箱冷藏' : '常温'}鸡蛋慢慢放入锅中。`,
-            timed: false
+          runny: {
+            name: 'Œuf à la Coque', shortDesc: 'Blanc pris, jaune très coulant',
+            desc: 'Blanc tendre tout juste pris et jaune entièrement liquide pour vos mouillettes.',
+            method: 'Eau bouillante',
+            tip: 'Plongez immédiatement dans l’eau glacée pour stopper la cuisson.',
+            steps: {
+              boil: () => ({ title: 'Faire bouillir l’eau', detail: 'Portez une casserole d’eau à ébullition et préparez un bain glacé.' }),
+              drop: (ctx) => ({ title: 'Plonger délicatement', detail: `Réduisez à petits frémissements et plongez les œufs ${ctx.tempWord} à la cuillère.` }),
+              cook: () => ({ title: 'Frémissement doux', detail: 'Maintenez un frémissement doux et lancez le minuteur.', doneHint: 'C’est prêt ! Plongez aussitôt dans l’eau glacée.' }),
+              cool: () => ({ title: 'Bain d’eau glacée', detail: 'Refroidissez vite pour stopper la cuisson et écaler facilement.', doneHint: 'Refroidi ! Prêt à savourer.' })
+            }
           },
-          {
-            id: 'cook',
-            title: '中小火稳定煮制',
-            detail: '维持微微沸腾状态煮至时间结束。',
-            timed: true,
-            durationSec: cookSec,
-            doneHint: '软心半熟蛋煮好了！请捞出浸入冷水降温。'
+          jammy: {
+            name: 'Œuf Mollet', shortDesc: 'Jaune coulant et confit',
+            desc: 'Blanc ferme et jaune fondant façon confiture, idéal pour ramen et salades.',
+            method: 'Eau bouillante',
+            tip: 'Délicieux marinés 6–12h dans un mélange sauce soja, mirin et eau.',
+            steps: {
+              boil: () => ({ title: 'Eau bouillante & glace', detail: 'Portez l’eau à ébullition et préparez un bol d’eau glacée.' }),
+              drop: (ctx) => ({ title: 'Déposer doucement', detail: `Baissez à frémissement et plongez les œufs ${ctx.tempWord} sans les choquer.` }),
+              cook: () => ({ title: 'Cuisson frémissante', detail: 'Laissez frémir à découvert jusqu’à la sonnerie.', doneHint: 'Œufs mollets prêts ! Direction l’eau glacée.' }),
+              cool: () => ({ title: 'Choc thermique', detail: 'Laissez refroidir dans l’eau glacée pour un écalage net.', doneHint: 'Prêts à écaler et couper en deux !' })
+            }
           },
-          {
-            id: 'cool',
-            title: '冷水冷却去壳',
-            detail: '捞出泡入冷水冷却，防止余温让蛋黄过干，同时方便剥壳。',
-            timed: true,
-            durationSec: coolSec,
-            doneHint: '冷却完毕！可以轻松剥壳切开享用啦。'
+          medium: {
+            name: 'Œuf Mi-Dur', shortDesc: 'Jaune crémeux non sec',
+            desc: 'Blanc ferme et jaune pris mais encore moelleux, parfait en salade ou sandwich.',
+            method: 'Eau bouillante',
+            tip: 'Se coupe proprement sans s’émietter ni être sec.',
+            steps: {
+              boil: () => ({ title: 'Porter à ébullition', detail: 'Faites bouillir assez d’eau pour couvrir les œufs.' }),
+              drop: (ctx) => ({ title: 'Ajouter les œufs', detail: `Baissez le feu et déposez les œufs ${ctx.tempWord} doucement.` }),
+              cook: () => ({ title: 'Cuisson régulière', detail: 'Maintenez un frémissement régulier jusqu’à la fin.', doneHint: 'Cuisson terminée ! Passez sous l’eau froide.' }),
+              cool: () => ({ title: 'Refroidir à l’eau froide', detail: 'Plongez dans l’eau froide pour écaler facilement.', doneHint: 'Prêts à écaler !' })
+            }
+          },
+          hard: {
+            name: 'Œuf Dur', shortDesc: 'Blanc ferme, jaune bien cuit',
+            desc: 'Blanc ferme et jaune bien cuit, jaune vif et tendre sans contour gris.',
+            method: 'Eau bouillante',
+            tip: 'Ne dépassez pas 13 minutes et refroidissez bien pour éviter le cercle vert.',
+            steps: {
+              boil: () => ({ title: 'Faire bouillir l’eau', detail: 'Couvrez largement d’eau et portez à ébullition.' }),
+              drop: (ctx) => ({ title: 'Déposer les œufs', detail: `Réduisez à frémissement et plongez les œufs ${ctx.tempWord}.` }),
+              cook: () => ({ title: 'Cuire jusqu’au bout', detail: 'Laissez frémir doucement sans faire cogner les œufs.', doneHint: 'Œufs durs prêts ! Plongez-les dans l’eau froide.' }),
+              cool: () => ({ title: 'Refroidissement complet', detail: 'Refroidissez bien dans l’eau froide avant d’écaler.', doneHint: 'Terminé ! Bonne dégustation.' })
+            }
           }
-        ]
+        }
       },
-      {
-        id: 'hard',
-        name: '全熟水煮蛋',
-        shortDesc: '蛋白紧实，蛋黄松软熟透',
-        desc: '蛋白紧实弹牙，蛋黄完全熟透呈金黄粉糯质地，不发青、不过老，经典营养早餐蛋。',
-        methodBadge: '沸水下锅',
-        yolkColor: '#FACC15',
-        yolkInner: '#FEF08A',
-        whiteOpacity: 1,
-        yolkRadius: 9.5,
-        cookSec: { fridge: 11 * 60 + 30, room: 10 * 60 },
-        coolSec: 4 * 60,
-        tip: '全熟蛋也不要煮超过 13 分钟，且出锅后一定要过冷水，这样蛋黄表面才不会出现暗绿色硫化亚铁圈。',
-        buildSteps: (temp, cookSec, coolSec) => [
-          {
-            id: 'boil',
-            title: '烧开足量清水',
-            detail: '锅中加水完全没过鸡蛋，大火烧至沸腾。',
-            timed: false
+
+      de: {
+        dir: 'ltr', htmlLang: 'de',
+        pageTitle: 'Perfekter Eierkocher-Timer · Garstufen & Schritte',
+        appTitle: 'Perfekter Eier-Timer',
+        appSubtitle: 'Exakte Kochzeit nach Temperatur, Anzahl & Garstufe mit Alarm',
+        sounds: { chime: '🔔 Glocke', beep: '⏱️ Piepton', melody: '🎵 Melodie' },
+        testSound: 'Testen',
+        step1Heading: 'Anfangstemperatur der Eier',
+        fridgeTitle: 'Aus dem Kühlschrank', fridgeSub: '~4°C · Direkt gekühlt',
+        roomTitle: 'Zimmertemperatur', roomSub: '~22°C · Raumwarm gelagert',
+        sizeLabel: 'Eiergröße (optional)',
+        sizes: { small: 'Klein <53g', medium: 'Mittel 53–63g', large: 'Groß >63g' },
+        countLabel: 'Anzahl Eier',
+        countUnit: (n) => `${n} ${n === 1 ? 'Ei' : 'Eier'}`,
+        tempDiffFridge: (d) => `Kühlschrank-Eier brauchen +${d} länger`,
+        tempDiffRoom: (d) => `Raumwarme Eier brauchen ${d} weniger`,
+        countHintOnsenAdd: (l, s) => `Wasser auf ${l} angepasst, +${s}s Ziehzeit`,
+        countHintOnsen: (n, l) => `Wasser für ${n} Eier angepasst (${l} kochend)`,
+        countHintFridgeAdd: (s) => `Viele kalte Eier kühlen das Wasser ab: +${s}s`,
+        countHintRoomMany: 'Genug Wasser verwenden; keine Extrazeit nötig',
+        countHintDefault: '1–4 Eier brauchen bei genug Wasser keine Extrazeit',
+        step2Heading: 'Gewünschte Garstufe wählen',
+        step2Hint: 'Antippen zum Neuberechnen',
+        summaryTimeLabel: 'Kern-Kochzeit',
+        step3Heading: 'Schritte & Timer',
+        resetAll: 'Zurücksetzen',
+        notifEnable: '🔔 Mitteilungen an', notifEnabled: '✅ Mitteilungen aktiv',
+        notifDenied: '🔕 Blockiert (Ton aktiv)', notifFallback: '🔔 Seiten-Alarm aktiv',
+        prepBadge: 'Vorbereitung', timedBadge: '⏱ Mit Timer',
+        statusRunning: 'Läuft...', statusPaused: 'Pausiert', statusDone: 'Fertig',
+        statusSuggested: (d) => `Empfohlen: ${d}`,
+        btnStart: '▶ Starten', btnPause: '⏸ Pause', btnResume: '▶ Weiter', btnRestart: '↻ Neu',
+        btnReset: 'Reset',
+        adjustLabel: 'Anpassen:', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'Pause', floatingResume: 'Weiter', floatingJump: 'Zum Schritt',
+        stepPrefix: (n, t) => `Schritt ${n}: ${t}`,
+        stepShort: (n, t) => `Schritt ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · Zeit abgelaufen!`,
+        timeUpTab: (name) => `🔔 Fertig! - ${name}`,
+        stopAlarm: 'Verstanden, Alarm stoppen',
+        stopAndNext: (t, mmss) => `Stoppen & „${t}“ starten (${mmss})`,
+        tipPrefix: 'Tipp: ',
+        fmtMin: (m) => `${m} Min.`,
+        fmtMinSec: (m, s) => `${m} Min. ${s} Sek.`,
+        tempWordFridge: 'kühlschrankkalten', tempWordRoom: 'zimmerwarmen',
+        manyEggsNote: (n) => ` (Für ${n} Eier einen breiten Topf mit viel Wasser nutzen.)`,
+        toastTestSound: 'Ton getestet – Alarm klingelt bei Ablauf',
+        toastMuted: 'Stummgeschaltet (Popup erscheint weiter)',
+        toastUnmuted: 'Alarmton aktiviert',
+        toastNotifUnsupported: 'System-Mitteilungen nicht verfügbar; Ton & Popup aktiv',
+        toastNotifAlready: 'Mitteilungen bereits aktiv',
+        toastNotifOk: 'Mitteilungen aktiviert!',
+        toastNotifDenied: 'Abgelehnt; Ton & Popup bleiben aktiv',
+        toastReset: 'Fortschritt und Timer zurückgesetzt',
+        toastNextStarted: 'Nächster Timer gestartet',
+        presets: {
+          onsen: {
+            name: 'Onsen-Ei', shortDesc: 'Seidiges Eiweiß, flüssiges Eigelb',
+            desc: 'Zartes, puddingweiches Eiweiß mit cremig-flüssigem Eigelb.',
+            method: 'Ziehen ohne Hitze',
+            tip: 'Zieltemperatur ~68–70°C durch Mischen mit kaltem Wasser, Deckel geschlossen halten.',
+            steps: {
+              prep: (ctx) => ({ title: 'Wasser aufkochen', detail: `${ctx.boilLabel} Wasser für ${ctx.count} Eier aufkochen und kaltes Wasser bereitstellen.` }),
+              drop: (ctx) => ({ title: 'Herd aus, abkühlen & Eier einlegen', detail: `Herd ausschalten, ${ctx.coolWaterMl}ml kaltes Wasser zugeben (~70°C), ${ctx.count} ${ctx.tempWord} Eier einlegen und zudecken.` }),
+              cook: () => ({ title: 'Zugedeckt ziehen lassen', detail: 'Deckel geschlossen halten, nicht öffnen.', doneHint: 'Onsen-Eier fertig! Kurz in kaltes Wasser legen.' }),
+              cool: () => ({ title: 'Kurz abschrecken', detail: 'In kaltem Wasser kurz ruhen lassen, dann direkt aufschlagen.', doneHint: 'Fertig zum Servieren!' })
+            }
           },
-          {
-            id: 'drop',
-            title: '转中小火轻放鸡蛋',
-            detail: `调至中小火微沸，用漏勺把${temp === 'fridge' ? '冰箱冷藏' : '常温'}鸡蛋轻放入锅。`,
-            timed: false
+          runny: {
+            name: 'Weichgekocht', shortDesc: 'Festes Eiweiß, flüssiges Eigelb',
+            desc: 'Zartes, gerade festes Eiweiß mit komplett flüssigem Eigelb.',
+            method: 'Kochendes Wasser',
+            tip: 'Sofort in Eiswasser abschrecken, damit das Eigelb nicht nachgart.',
+            steps: {
+              boil: () => ({ title: 'Reichlich Wasser kochen', detail: 'Wasser aufkochen und eine Schüssel Eiswasser vorbereiten.' }),
+              drop: (ctx) => ({ title: 'Sanft einlegen', detail: `Auf leichtes Köcheln stellen und die ${ctx.tempWord} Eier mit einem Löffel einlegen.` }),
+              cook: () => ({ title: 'Sanft köcheln', detail: 'Leicht köcheln lassen und Timer starten.', doneHint: 'Weichgekocht fertig! Sofort ins Eiswasser!' }),
+              cool: () => ({ title: 'Eiswasser-Bad', detail: 'Sofort abschrecken zum Stoppen des Garprozesses.', doneHint: 'Abgekühlt und bereit zum Schälen!' })
+            }
           },
-          {
-            id: 'cook',
-            title: '微沸煮至全熟',
-            detail: '保持温和微沸煮制，避免剧烈翻滚撞裂蛋壳。',
-            timed: true,
-            durationSec: cookSec,
-            doneHint: '全熟水煮蛋煮好啦！请捞出过冷水降温，避免蛋黄发青。'
+          jammy: {
+            name: 'Wachsweich / Ramen', shortDesc: 'Cremig-wachsweiches Eigelb',
+            desc: 'Festes Eiweiß mit herrlich cremig-wachsweichem Kern.',
+            method: 'Kochendes Wasser',
+            tip: 'Ideal auch zum Marinieren in Sojasauce & Mirin.',
+            steps: {
+              boil: () => ({ title: 'Wasser & Eisbad vorbereiten', detail: 'Wasser zum Kochen bringen und Eiswasser bereitstellen.' }),
+              drop: (ctx) => ({ title: 'Vorsichtig einlegen', detail: `Hitze reduzieren und ${ctx.tempWord} Eier behutsam hineingleiten lassen.` }),
+              cook: () => ({ title: 'Offen leicht köcheln', detail: 'Ohne Deckel sanft weiterköcheln lassen.', doneHint: 'Wachsweich fertig! Sofort ins Eiswasser.' }),
+              cool: () => ({ title: 'Im Eisbad kühlen', detail: 'Kurz im Eiswasser liegen lassen für leichtes Schälen.', doneHint: 'Fertig zum Schälen und Halbieren!' })
+            }
           },
-          {
-            id: 'cool',
-            title: '冷水彻底降温',
-            detail: '浸入冷水中冷却，趁微温或全凉后敲裂剥壳，表面光滑不粘壳。',
-            timed: true,
-            durationSec: coolSec,
-            doneHint: '全熟水煮蛋已完成降温，可以剥壳享用啦！'
+          medium: {
+            name: 'Mittelweich', shortDesc: 'Fest, aber noch saftig-cremig',
+            desc: 'Festes Eiweiß und durchweg cremiges, saftiges Eigelb – perfekt für Salate.',
+            method: 'Kochendes Wasser',
+            tip: 'Lässt sich sauber schneiden, ohne trocken zu wirken.',
+            steps: {
+              boil: () => ({ title: 'Wasser aufkochen', detail: 'Ausreichend Wasser im Topf zum Kochen bringen.' }),
+              drop: (ctx) => ({ title: 'Eier einlegen', detail: `Auf sanftes Köcheln stellen und ${ctx.tempWord} Eier einlegen.` }),
+              cook: () => ({ title: 'Gleichmäßig köcheln', detail: 'Bis zum Ende des Timers sanft köcheln.', doneHint: 'Fertig gekocht! Jetzt kalt abschrecken.' }),
+              cool: () => ({ title: 'Kalt abschrecken', detail: 'In kaltem Wasser abkühlen lassen.', doneHint: 'Bereit zum Schälen!' })
+            }
+          },
+          hard: {
+            name: 'Hartgekocht', shortDesc: 'Komplett fest & locker',
+            desc: 'Festes Eiweiß und vollständig gegartes, lockeres gelbes Eigelb ohne grauen Rand.',
+            method: 'Kochendes Wasser',
+            tip: 'Nicht länger als 13 Min. kochen und gut abschrecken.',
+            steps: {
+              boil: () => ({ title: 'Wasser aufkochen', detail: 'Topf mit reichlich Wasser zum Kochen bringen.' }),
+              drop: (ctx) => ({ title: 'Eier sanft einlegen', detail: `Hitze reduzieren und ${ctx.tempWord} Eier vorsichtig einlegen.` }),
+              cook: () => ({ title: 'Hart kochen', detail: 'Sanft köcheln lassen, damit keine Schale platzt.', doneHint: 'Hartgekochte Eier fertig! Kalt abschrecken.' }),
+              cool: () => ({ title: 'Gründlich abschrecken', detail: 'In kaltem Wasser abkühlen für einfaches Schälen.', doneHint: 'Fertig! Guten Appetit!' })
+            }
           }
-        ]
+        }
+      },
+
+      ja: {
+        dir: 'ltr', htmlLang: 'ja',
+        pageTitle: '完璧ゆで卵タイマー・半熟＆温泉卵計算',
+        appTitle: '完璧ゆで卵タイマー',
+        appSubtitle: '温度・個数・好みの固さから最適な時間と手順を自動計算',
+        sounds: { chime: '🔔 チャイム', beep: '⏱️ アラーム音', melody: '🎵 メロディ' },
+        testSound: '試聴',
+        step1Heading: '卵の最初の温度を選択',
+        fridgeTitle: '冷蔵庫から出したて', fridgeSub: '約4°C・冷たい卵',
+        roomTitle: '常温の卵', roomSub: '約22°C・室温に戻した卵',
+        sizeLabel: '卵のサイズ（任意）',
+        sizes: { small: 'S <53g', medium: 'M 53–63g', large: 'L >63g' },
+        countLabel: '一度に茹でる個数',
+        countUnit: (n) => `${n} 個`,
+        tempDiffFridge: (d) => `冷蔵卵は常温より +${d} 長めです`,
+        tempDiffRoom: (d) => `常温卵は冷蔵より ${d} 短めです`,
+        countHintOnsenAdd: (l, s) => `湯量を ${l} に調整、放置時間を +${s}秒 追加`,
+        countHintOnsen: (n, l) => `${n} 個に合わせて湯量を調整（熱湯 ${l}）`,
+        countHintFridgeAdd: (s) => `冷たい卵が多いため自動で +${s}秒 追加`,
+        countHintRoomMany: 'たっぷりのお湯を使えば追加時間は不要です',
+        countHintDefault: '1〜4個ならお湯が十分あれば追加時間不要',
+        step2Heading: '好みの固さを選択',
+        step2Hint: 'タップすると手順と時間を再計算',
+        summaryTimeLabel: 'メイン加熱時間',
+        step3Heading: '手順とステップタイマー',
+        resetAll: 'リセット',
+        notifEnable: '🔔 通知をオン', notifEnabled: '✅ 通知オン',
+        notifDenied: '🔕 通知オフ（音は鳴ります）', notifFallback: '🔔 画面アラーム有効',
+        prepBadge: '準備', timedBadge: '⏱ タイマー',
+        statusRunning: '計測中...', statusPaused: '一時停止', statusDone: '完了',
+        statusSuggested: (d) => `目安：${d}`,
+        btnStart: '▶ スタート', btnPause: '⏸ 一時停止', btnResume: '▶ 再開', btnRestart: '↻ もう一度',
+        btnReset: 'リセット',
+        adjustLabel: '微調整：', minus15: '-15秒', plus15: '+15秒',
+        floatingPause: '停止', floatingResume: '再開', floatingJump: '手順へ',
+        stepPrefix: (n, t) => `ステップ ${n}：${t}`,
+        stepShort: (n, t) => `ステップ ${n}・${t}`,
+        timeUpTitle: (name) => `${name}・時間になりました！`,
+        timeUpTab: (name) => `🔔 時間です！- ${name}`,
+        stopAlarm: 'OK・アラームを止める',
+        stopAndNext: (t, mmss) => `止めて「${t}」を開始 (${mmss})`,
+        tipPrefix: 'コツ：',
+        fmtMin: (m) => `${m}分`,
+        fmtMinSec: (m, s) => `${m}分${s}秒`,
+        tempWordFridge: '冷蔵庫から出した', tempWordRoom: '常温の',
+        manyEggsNote: (n) => `（${n}個同時に茹でる時は広めの鍋でたっぷりのお湯を使ってください。）`,
+        toastTestSound: '音をテストしました。時間になると鳴り続けます',
+        toastMuted: 'ミュート中（画面ポップアップは表示されます）',
+        toastUnmuted: 'アラーム音をオンにしました',
+        toastNotifUnsupported: 'システム通知非対応ですが、音と画面でお知らせします',
+        toastNotifAlready: '通知はすでにオンです',
+        toastNotifOk: '通知をオンにしました！',
+        toastNotifDenied: '通知が拒否されましたが、音と画面でお知らせします',
+        toastReset: '手順とタイマーをリセットしました',
+        toastNextStarted: '次のタイマーを開始しました',
+        presets: {
+          onsen: {
+            name: '温泉卵', shortDesc: 'とろとろ白身＆濃厚黄身',
+            desc: '白身は豆腐のようにふるふる、黄身は濃厚なとろとろ食感。うどんや丼に最適。',
+            method: '余熱調理',
+            tip: '熱湯に差し水をして約68〜70°Cに保ち、フタを閉めたまま放置するのがポイント。',
+            steps: {
+              prep: (ctx) => ({ title: 'お湯を沸かす', detail: `鍋に約${ctx.boilLabel}の水（${ctx.count}個がしっかり浸かる量）を入れて沸騰させ、冷水を準備します。` }),
+              drop: (ctx) => ({ title: '火を止め差し水し、卵を入れる', detail: `沸騰したら火を止め、常温水${ctx.coolWaterMl}mlを加えて約70°Cにします。${ctx.tempWord}卵${ctx.count}個をそっと入れ、フタをします。` }),
+              cook: () => ({ title: 'フタをして余熱で放置', detail: '火を止めたままフタを開けずに放置します。', doneHint: '温泉卵の放置完了！冷水に取り出してください。' }),
+              cool: () => ({ title: '冷水で軽く冷やす', detail: '冷水にとって少し冷ましたら、器に割り入れて完成です。', doneHint: '完成です！だし醤油などをかけてどうぞ。' })
+            }
+          },
+          runny: {
+            name: 'とろとろ半熟卵', shortDesc: '白身ぷるぷる・黄身液状',
+            desc: '白身がぎりぎり固まり、黄身は完全にとろり。トーストやご飯にぴったり。',
+            method: '熱湯から茹でる',
+            tip: '時間になったらすぐ氷水へ移すと、余熱で固まりすぎるのを防げます。',
+            steps: {
+              boil: () => ({ title: 'たっぷりのお湯を沸かす', detail: '卵がしっかり浸かる水を沸騰させ、氷水を用意します。' }),
+              drop: (ctx) => ({ title: '弱中火にして静かに入れる', detail: `静かに沸く火加減にし、${ctx.tempWord}卵をお玉でそっと沈めます。` }),
+              cook: () => ({ title: '弱中火で茹でる', detail: 'グラグラ沸かさず静かに茹でます。スタートを押してください！', doneHint: '茹で上がり！すぐ氷水に移してください！' }),
+              cool: () => ({ title: '氷水で急冷', detail: 'すぐ氷水に入れて余熱を止め、殻をむきやすくします。', doneHint: '冷却完了！丸い方からむくと綺麗です。' })
+            }
+          },
+          jammy: {
+            name: 'ラーメン味玉風', shortDesc: 'ねっとり半熟・一番人気',
+            desc: '白身はプリッと、黄身は外がしっとり中がねっとり半熟の王道食感。',
+            method: '熱湯から茹でる',
+            tip: '殻をむいて醤油・みりん・水（1:1:3）に6〜12時間漬けると絶品煮卵に。',
+            steps: {
+              boil: () => ({ title: 'お湯と氷水を準備', detail: '鍋にたっぷりの湯を沸かし、氷水をボウルに用意します。' }),
+              drop: (ctx) => ({ title: 'そっとお湯へ入れる', detail: `弱中火にして${ctx.tempWord}卵を静かに入れます。最初の1分軽く混ぜると黄身が中央に。` }),
+              cook: () => ({ title: 'フタなしで茹でる', detail: '静かな沸騰を保ってタイマー終了まで茹でます。', doneHint: '茹で上がり！すぐに氷水へ移してください！' }),
+              cool: () => ({ title: '氷水でしっかり冷やす', detail: '氷水に浸けて冷やすと白身が引き締まり、ツルンとむけます。', doneHint: '冷えました！殻をむいてどうぞ。' })
+            }
+          },
+          medium: {
+            name: 'しっとり半熟卵', shortDesc: '黄身しっとりパサつかない',
+            desc: '黄身まで固まりつつしっとり濃厚。サラダやサンドイッチに最適。',
+            method: '熱湯から茹でる',
+            tip: '切っても崩れにくく、卵サラダにぴったりの固さです。',
+            steps: {
+              boil: () => ({ title: 'お湯を沸かす', detail: '卵が隠れる量の水を沸騰させます。' }),
+              drop: (ctx) => ({ title: '静かに卵を入れる', detail: `弱中火にして${ctx.tempWord}卵をそっと入れます。` }),
+              cook: () => ({ title: '安定して茹でる', detail: '静かに沸いた状態を保って茹でます。', doneHint: '茹で上がり！冷水で冷やしましょう。' }),
+              cool: () => ({ title: '冷水で冷やす', detail: '冷水につけて余熱を止め、殻をむきやすくします。', doneHint: '冷却完了！殻をむいて召し上がれ。' })
+            }
+          },
+          hard: {
+            name: '固ゆで卵', shortDesc: 'しっかり固くホクホク',
+            desc: '白身は弾力があり、黄身は変色せずホクホクに火が通った定番ゆで卵。',
+            method: '熱湯から茹でる',
+            tip: '13分以上茹ですぎず、すぐ冷水で冷やすと黄身が緑色になりません。',
+            steps: {
+              boil: () => ({ title: 'たっぷりのお湯を沸かす', detail: '鍋にたっぷりの水を入れ沸騰させます。' }),
+              drop: (ctx) => ({ title: '静かに卵を入れる', detail: `弱中火にし、${ctx.tempWord}卵をお玉でそっと入れます。` }),
+              cook: () => ({ title: 'しっかり茹でる', detail: '割れ防止のため強火にせず静かに茹でます。', doneHint: '固ゆで完了！冷水で冷やしてください。' }),
+              cool: () => ({ title: '冷水で冷やす', detail: '冷水に浸けて冷ますと綺麗に殻がむけます。', doneHint: '完成です！' })
+            }
+          }
+        }
+      },
+
+      ko: {
+        dir: 'ltr', htmlLang: 'ko',
+        pageTitle: '완벽 삶은 달걀 타이머 · 반숙·완숙 계산기',
+        appTitle: '완벽 달걀 타이머',
+        appSubtitle: '온도·개수·원하는 익힘 정도에 맞춘 정확한 시간과 단계별 알림',
+        sounds: { chime: '🔔 맑은 종소리', beep: '⏱️ 기본 비프음', melody: '🎵 부드러운 멜로디' },
+        testSound: '미리듣기',
+        step1Heading: '달걀 초기 온도 선택',
+        fridgeTitle: '냉장고에서 바로 꺼냄', fridgeSub: '약 4°C · 차가운 달걀',
+        roomTitle: '실온 달걀', roomSub: '약 22°C · 실온 보관',
+        sizeLabel: '달걀 크기 (선택)',
+        sizes: { small: '소란 <53g', medium: '대란 53–63g', large: '특란 >63g' },
+        countLabel: '한 번에 삶는 개수',
+        countUnit: (n) => `${n}개`,
+        tempDiffFridge: (d) => `냉장 달걀은 실온보다 +${d} 더 걸립니다`,
+        tempDiffRoom: (d) => `실온 달걀은 냉장보다 ${d} 덜 걸립니다`,
+        countHintOnsenAdd: (l, s) => `물 양 ${l}로 조정, 뜸 들이기 +${s}초 추가`,
+        countHintOnsen: (n, l) => `${n}개 기준 물 양 자동 조정 (끓는 물 ${l})`,
+        countHintFridgeAdd: (s) => `차가운 달걀이 많아 자동으로 +${s}초 추가됨`,
+        countHintRoomMany: '물이 충분하면 실온 달걀은 추가 시간 불필요',
+        countHintDefault: '1–4개는 물이 넉넉하면 추가 시간 불필요',
+        step2Heading: '원하는 익힘 정도 선택',
+        step2Hint: '탭하면 단계와 시간이 자동 재계산됩니다',
+        summaryTimeLabel: '핵심 가열 시간',
+        step3Heading: '조리 단계 및 타이머',
+        resetAll: '초기화',
+        notifEnable: '🔔 알림 켜기', notifEnabled: '✅ 알림 켜짐',
+        notifDenied: '🔕 알림 차단됨 (소리 울림)', notifFallback: '🔔 화면 알람 활성',
+        prepBadge: '준비 단계', timedBadge: '⏱ 타이머',
+        statusRunning: '진행 중...', statusPaused: '일시정지', statusDone: '완료',
+        statusSuggested: (d) => `권장: ${d}`,
+        btnStart: '▶ 시작', btnPause: '⏸ 일시정지', btnResume: '▶ 계속', btnRestart: '↻ 다시',
+        btnReset: '초기화',
+        adjustLabel: '시간 미세조정:', minus15: '-15초', plus15: '+15초',
+        floatingPause: '정지', floatingResume: '계속', floatingJump: '단계 보기',
+        stepPrefix: (n, t) => `${n}단계: ${t}`,
+        stepShort: (n, t) => `${n}단계 · ${t}`,
+        timeUpTitle: (name) => `${name} · 시간 종료!`,
+        timeUpTab: (name) => `🔔 완료! - ${name}`,
+        stopAlarm: '확인, 알람 끄기',
+        stopAndNext: (t, mmss) => `알람 끄고 "${t}" 시작 (${mmss})`,
+        tipPrefix: '팁: ',
+        fmtMin: (m) => `${m}분`,
+        fmtMinSec: (m, s) => `${m}분 ${s}초`,
+        tempWordFridge: '냉장', tempWordRoom: '실온',
+        manyEggsNote: (n) => ` (${n}개는 넓은 냄비에 물을 넉넉히 부어 겹치지 않게 삶아주세요.)`,
+        toastTestSound: '알람음을 테스트했습니다. 종료 시 계속 울립니다',
+        toastMuted: '음소거됨 (화면 팝업은 계속 표시됩니다)',
+        toastUnmuted: '알람 소리 켜짐',
+        toastNotifUnsupported: '시스템 알림 미지원 환경입니다. 소리와 팝업으로 알려드립니다',
+        toastNotifAlready: '알림이 이미 켜져 있습니다',
+        toastNotifOk: '알림이 켜졌습니다!',
+        toastNotifDenied: '알림이 거부되었지만 소리와 팝업으로 알려드립니다',
+        toastReset: '진행 상태와 타이머를 초기화했습니다',
+        toastNextStarted: '다음 단계 타이머를 시작했습니다',
+        presets: {
+          onsen: {
+            name: '온센타마고', shortDesc: '순두부 흰자, 촉촉한 노른자',
+            desc: '흰자는 순두부처럼 부드럽고 노른자는 진하게 흐르는 온천 달걀.',
+            method: '잔열 익히기',
+            tip: '끓는 물에 찬물을 섞어 68–70°C를 맞추고 뚜껑을 꼭 닫아두세요.',
+            steps: {
+              prep: (ctx) => ({ title: '물 끓이기', detail: `${ctx.count}개가 잠길 만큼 약 ${ctx.boilLabel}의 물을 팔팔 끓이고 찬물을 준비하세요.` }),
+              drop: (ctx) => ({ title: '불 끄고 물 섞어 달걀 넣기', detail: `불을 끄고 실온 물 ${ctx.coolWaterMl}ml를 부어 약 70°C로 맞춘 뒤 ${ctx.tempWord} 달걀 ${ctx.count}개를 넣고 뚜껑을 닫으세요.` }),
+              cook: () => ({ title: '뚜껑 닫고 잔열로 익히기', detail: '불을 끈 상태로 뚜껑을 열지 말고 기다리세요.', doneHint: '온센타마고 완성! 찬물에 살짝 식혀주세요.' }),
+              cool: () => ({ title: '찬물에서 식히기', detail: '찬물에 잠시 담갔다 깨서 드시면 됩니다.', doneHint: '완성! 간장이나 쯔유와 함께 드세요.' })
+            }
+          },
+          runny: {
+            name: '흐르는 반숙', shortDesc: '흰자 응고, 노른자 주르륵',
+            desc: '흰자는 부드럽게 익고 노른자는 완전히 흐르는 촉촉한 반숙.',
+            method: '끓는 물 투하',
+            tip: '알람이 울리자마자 얼음물에 넣어야 노른자가 더 익지 않습니다.',
+            steps: {
+              boil: () => ({ title: '물 넉넉히 끓이기', detail: '달걀이 충분히 잠길 물을 끓이고 얼음물을 준비하세요.' }),
+              drop: (ctx) => ({ title: '중약불로 줄여 달걀 넣기', detail: `보글보글 약하게 끓을 때 ${ctx.tempWord} 달걀을 국자로 살살 넣으세요.` }),
+              cook: () => ({ title: '중약불로 삶기', detail: '물이 너무 세게 끓지 않게 유지하며 타이머를 시작하세요.', doneHint: '삶기 완료! 즉시 얼음물에 옮기세요!' }),
+              cool: () => ({ title: '얼음물 급속 냉각', detail: '얼음물에 바로 담가 잔열을 멈추고 껍질이 잘 까지게 합니다.', doneHint: '냉각 완료! 둥근 쪽부터 까면 깔끔합니다.' })
+            }
+          },
+          jammy: {
+            name: '라멘 반숙란', shortDesc: '쫀득한 촉촉 잼 노른자',
+            desc: '탱글한 흰자와 쫀득하게 반만 흐르는 노른자, 라멘·장조림에 최고.',
+            method: '끓는 물 투하',
+            tip: '껍질을 까서 간장·미림·물(1:1:3)에 6~12시간 재우면 마약계란 완성!',
+            steps: {
+              boil: () => ({ title: '물 끓이고 얼음물 준비', detail: '넉넉한 물을 끓이고 얼음물 그릇을 준비하세요.' }),
+              drop: (ctx) => ({ title: '조심스럽게 넣기', detail: `중약불에서 ${ctx.tempWord} 달걀을 살살 넣고 처음 1분간 가볍게 저어주세요.` }),
+              cook: () => ({ title: '뚜껑 열고 삶기', detail: '중약불을 유지하며 타이머 종료까지 삶습니다.', doneHint: '라멘 반숙란 완성! 바로 얼음물로 옮기세요!' }),
+              cool: () => ({ title: '얼음물 담그기', detail: '바로 얼음물에 담가 껍질이 매끈하게 벗겨지게 합니다.', doneHint: '식히기 완료! 반으로 갈라 즐기세요.' })
+            }
+          },
+          medium: {
+            name: '촉촉 중숙란', shortDesc: '퍽퍽하지 않은 촉촉한 노른자',
+            desc: '노른자가 다 익었으면서도 촉촉해 샐러드와 샌드위치에 딱 맞습니다.',
+            method: '끓는 물 투하',
+            tip: '잘랐을 때 부서지지 않고 퍽퍽하지 않아 에그 샐러드에 좋습니다.',
+            steps: {
+              boil: () => ({ title: '물 끓이기', detail: '달걀이 잠길 물을 팔팔 끓이세요.' }),
+              drop: (ctx) => ({ title: '달걀 넣기', detail: `중약불로 줄이고 ${ctx.tempWord} 달걀을 천천히 넣으세요.` }),
+              cook: () => ({ title: '일정하게 삶기', detail: '약하게 끓는 상태로 끝까지 삶습니다.', doneHint: '삶기 완료! 찬물에 식혀주세요.' }),
+              cool: () => ({ title: '찬물 식히기', detail: '찬물에 담가 껍질을 쉽게 까세요.', doneHint: '완료! 맛있게 드세요.' })
+            }
+          },
+          hard: {
+            name: '완숙 달걀', shortDesc: '탱글 흰자·포슬포슬 노른자',
+            desc: '노른자 변색 없이 속까지 포슬포슬하게 잘 익은 클래식 완숙란.',
+            method: '끓는 물 투하',
+            tip: '13분을 넘기지 말고 바로 찬물에 식혀야 노른자 테두리가 푸르게 변하지 않습니다.',
+            steps: {
+              boil: () => ({ title: '물 넉넉히 끓이기', detail: '달걀이 충분히 잠길 물을 끓입니다.' }),
+              drop: (ctx) => ({ title: '달걀 살살 넣기', detail: `중약불에서 ${ctx.tempWord} 달걀을 조심스럽게 넣으세요.` }),
+              cook: () => ({ title: '완숙까지 삶기', detail: '부딪혀 깨지지 않게 은근히 끓입니다.', doneHint: '완숙 완료! 찬물에 식혀주세요.' }),
+              cool: () => ({ title: '찬물 완전 냉각', detail: '찬물에 충분히 식혀 깔끔하게 껍질을 까세요.', doneHint: '완성되었습니다!' })
+            }
+          }
+        }
+      },
+
+      pt: {
+        dir: 'ltr', htmlLang: 'pt',
+        pageTitle: 'Timer de Ovo Perfeito · Ponto & Passos',
+        appTitle: 'Timer de Ovo Perfeito',
+        appSubtitle: 'Tempo exato por temperatura, quantidade e ponto com alarme',
+        sounds: { chime: '🔔 Sino', beep: '⏱️ Bipe', melody: '🎵 Melodia' },
+        testSound: 'Testar',
+        step1Heading: 'Temperatura inicial do ovo',
+        fridgeTitle: 'Da geladeira', fridgeSub: '~4°C · Gelado',
+        roomTitle: 'Temp. ambiente', roomSub: '~22°C · Em temp. ambiente',
+        sizeLabel: 'Tamanho do ovo (opcional)',
+        sizes: { small: 'Pequeno <53g', medium: 'Médio 53–63g', large: 'Grande >63g' },
+        countLabel: 'Quantidade de ovos',
+        countUnit: (n) => `${n} ${n === 1 ? 'ovo' : 'ovos'}`,
+        tempDiffFridge: (d) => `Gelados levam +${d} a mais que ambiente`,
+        tempDiffRoom: (d) => `Ambiente levam ${d} a menos que gelados`,
+        countHintOnsenAdd: (l, s) => `Água ajustada para ${l} e +${s}s de infusão`,
+        countHintOnsen: (n, l) => `Água ajustada para ${n} ovos (${l} fervente)`,
+        countHintFridgeAdd: (s) => `Muitos ovos gelados esfriam a água: +${s}s`,
+        countHintRoomMany: 'Use bastante água; sem tempo extra necessário',
+        countHintDefault: '1–4 ovos cozidos não precisam de tempo extra',
+        step2Heading: 'Escolha o ponto desejado',
+        step2Hint: 'Toque para recalcular passos e tempos',
+        summaryTimeLabel: 'Tempo de cozimento',
+        step3Heading: 'Passos e temporizadores',
+        resetAll: 'Reiniciar',
+        notifEnable: '🔔 Ativar avisos', notifEnabled: '✅ Avisos ativos',
+        notifDenied: '🔕 Bloqueado (alarme ativo)', notifFallback: '🔔 Alarme na tela',
+        prepBadge: 'Preparo', timedBadge: '⏱ Com timer',
+        statusRunning: 'Contando...', statusPaused: 'Pausado', statusDone: 'Concluído',
+        statusSuggested: (d) => `Recomendado: ${d}`,
+        btnStart: '▶ Iniciar', btnPause: '⏸ Pausar', btnResume: '▶ Retomar', btnRestart: '↻ Repetir',
+        btnReset: 'Zerar',
+        adjustLabel: 'Ajustar:', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'Pausar', floatingResume: 'Retomar', floatingJump: 'Ver passo',
+        stepPrefix: (n, t) => `Passo ${n}: ${t}`,
+        stepShort: (n, t) => `Passo ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · Tempo esgotado!`,
+        timeUpTab: (name) => `🔔 Pronto! - ${name}`,
+        stopAlarm: 'Entendi, parar alarme',
+        stopAndNext: (t, mmss) => `Parar e iniciar "${t}" (${mmss})`,
+        tipPrefix: 'Dica: ',
+        fmtMin: (m) => `${m} min`,
+        fmtMinSec: (m, s) => `${m}m ${s}s`,
+        tempWordFridge: 'gelados', tempWordRoom: 'em temperatura ambiente',
+        manyEggsNote: (n) => ` (Para ${n} ovos, use uma panela larga com bastante água em uma só camada.)`,
+        toastTestSound: 'Som testado — o alarme tocará ao finalizar',
+        toastMuted: 'Silenciado (o alerta visual continuará aparecendo)',
+        toastUnmuted: 'Som do alarme ativado',
+        toastNotifUnsupported: 'Sem notificações do sistema; som e popup continuam ativos',
+        toastNotifAlready: 'Notificações já ativadas',
+        toastNotifOk: 'Notificações ativadas!',
+        toastNotifDenied: 'Negado; som e popup continuam ativos',
+        toastReset: 'Progresso e timers zerados',
+        toastNextStarted: 'Próximo timer iniciado',
+        presets: {
+          onsen: {
+            name: 'Ovo Onsen', shortDesc: 'Clara sedosa, gema cremosa',
+            desc: 'Clara macia tipo pudim e gema cremosa líquida, perfeito para lámen ou arroz.',
+            method: 'Infusão sem fogo',
+            tip: 'Mantenha a água perto de 68–70°C misturando água fresca e tampa fechada.',
+            steps: {
+              prep: (ctx) => ({ title: 'Ferver água', detail: `Ferva ${ctx.boilLabel} de água para ${ctx.count} ovos e separe água fria.` }),
+              drop: (ctx) => ({ title: 'Desligar fogo e colocar ovos', detail: `Desligue o fogo, adicione ${ctx.coolWaterMl}ml de água ambiente (~70°C), coloque ${ctx.count} ovos ${ctx.tempWord} e tampe.` }),
+              cook: () => ({ title: 'Descansar tampado', detail: 'Mantenha tampado com o fogo desligado sem abrir.', doneHint: 'Ovo Onsen pronto! Passe rapidamente pela água fria.' }),
+              cool: () => ({ title: 'Esfriar brevemente', detail: 'Mergulhe em água fria para firmar e sirva.', doneHint: 'Pronto para servir!' })
+            }
+          },
+          runny: {
+            name: 'Ovo Quente', shortDesc: 'Clara firme, gema bem mole',
+            desc: 'Clara macia recém-cozida e gema dourada totalmente líquida.',
+            method: 'Água fervente',
+            tip: 'Passe imediatamente para água com gelo para parar o cozimento.',
+            steps: {
+              boil: () => ({ title: 'Ferver bastante água', detail: 'Ferva água suficiente para cobrir os ovos e prepare água com gelo.' }),
+              drop: (ctx) => ({ title: 'Colocar com cuidado', detail: `Reduza para fervura leve e desça os ovos ${ctx.tempWord} com uma colher.` }),
+              cook: () => ({ title: 'Fervura suave', detail: 'Mantenha fervura suave e inicie o timer.', doneHint: 'Pronto! Coloque já na água com gelo!' }),
+              cool: () => ({ title: 'Banho de gelo', detail: 'Resfrie imediatamente para descascar fácil.', doneHint: 'Resfriado e pronto!' })
+            }
+          },
+          jammy: {
+            name: 'Ovo Mollet / Lámen', shortDesc: 'Gema cremosa meia-mole',
+            desc: 'Clara firme com gema cremosa brilhante, clássico de lámen japonês.',
+            method: 'Água fervente',
+            tip: 'Ótimo para marinar em shoyu e mirin por 6–12 horas.',
+            steps: {
+              boil: () => ({ title: 'Ferver água e preparar gelo', detail: 'Ferva bastante água e prepare uma tigela com água gelada.' }),
+              drop: (ctx) => ({ title: 'Descer os ovos suavemente', detail: `Abaixe o fogo e coloque os ovos ${ctx.tempWord} delicadamente.` }),
+              cook: () => ({ title: 'Cozinhar em fogo brando', detail: 'Mantenha fervura leve sem tampa até tocar o alarme.', doneHint: 'Ovo mollet pronto! Direto para a água gelada.' }),
+              cool: () => ({ title: 'Resfriar no gelo', detail: 'Deixe na água gelada para soltar a casca facilmente.', doneHint: 'Pronto para descascar e cortar!' })
+            }
+          },
+          medium: {
+            name: 'Ovo Médio', shortDesc: 'Gema cremosa sem ressecar',
+            desc: 'Clara firme e gema cozida porém úmida e macia, ótima para saladas.',
+            method: 'Água fervente',
+            tip: 'Não esfarela ao cortar para salada de ovo.',
+            steps: {
+              boil: () => ({ title: 'Ferver água', detail: 'Ferva água suficiente para cobrir os ovos.' }),
+              drop: (ctx) => ({ title: 'Colocar os ovos', detail: `Reduza para fervura leve e coloque os ovos ${ctx.tempWord}.` }),
+              cook: () => ({ title: 'Cozimento constante', detail: 'Mantenha fervura suave até o final.', doneHint: 'Cozimento pronto! Passe para água fria.' }),
+              cool: () => ({ title: 'Banho de água fria', detail: 'Resfrie em água fria para facilitar descascar.', doneHint: 'Pronto para saborear!' })
+            }
+          },
+          hard: {
+            name: 'Ovo Cozido Duro', shortDesc: 'Clara firme, gema bem cozida',
+            desc: 'Clara firme e gema totalmente cozida e macia, sem aro esverdeado.',
+            method: 'Água fervente',
+            tip: 'Não passe de 13 minutos e resfrie bem em água fria.',
+            steps: {
+              boil: () => ({ title: 'Ferver bastante água', detail: 'Cubra bem com água e leve à fervura.' }),
+              drop: (ctx) => ({ title: 'Colocar os ovos', detail: `Reduza o fogo e mergulhe os ovos ${ctx.tempWord} suavemente.` }),
+              cook: () => ({ title: 'Cozinhar até ficar duro', detail: 'Mantenha fervura branda para não trincar.', doneHint: 'Ovos cozidos prontos! Passe para água fria.' }),
+              cool: () => ({ title: 'Resfriar completamente', detail: 'Deixe em água fria para descascar limpo.', doneHint: 'Tudo pronto! Bom apetite.' })
+            }
+          }
+        }
+      },
+
+      ms: {
+        dir: 'ltr', htmlLang: 'ms',
+        pageTitle: 'Pemasa Telur Sempurna · Tahap Masak & Langkah',
+        appTitle: 'Pemasa Telur Sempurna',
+        appSubtitle: 'Kira masa tepat ikut suhu, bilangan & tahap masak dengan penggera',
+        sounds: { chime: '🔔 Loceng', beep: '⏱️ Bip Klasik', melody: '🎵 Melodi Lembut' },
+        testSound: 'Uji',
+        step1Heading: 'Pilih suhu awal telur',
+        fridgeTitle: 'Dari peti sejuk', fridgeSub: '~4°C · Baru keluar peti sejuk',
+        roomTitle: 'Suhu bilik', roomSub: '~22°C · Disimpan suhu bilik',
+        sizeLabel: 'Saiz telur (pilihan)',
+        sizes: { small: 'Kecil <53g', medium: 'Sederhana 53–63g', large: 'Besar >63g' },
+        countLabel: 'Bilangan telur',
+        countUnit: (n) => `${n} biji`,
+        tempDiffFridge: (d) => `Telur sejuk perlukan +${d} lebih lama`,
+        tempDiffRoom: (d) => `Telur suhu bilik ${d} lebih cepat`,
+        countHintOnsenAdd: (l, s) => `Air dilaras ke ${l}, tambah +${s}s rendaman`,
+        countHintOnsen: (n, l) => `Air dilaras untuk ${n} biji (air didih ${l})`,
+        countHintFridgeAdd: (s) => `Banyak telur sejuk sejukkan air: +${s}s ditambah`,
+        countHintRoomMany: 'Guna air yang banyak; tiada masa tambahan perlu',
+        countHintDefault: '1–4 biji rebus tidak perlukan masa tambahan',
+        step2Heading: 'Pilih tahap masak',
+        step2Hint: 'Tekan untuk kira semula langkah & masa',
+        summaryTimeLabel: 'Masa Memasak Utama',
+        step3Heading: 'Langkah & Pemasa',
+        resetAll: 'Set Semula',
+        notifEnable: '🔔 Aktifkan Notifikasi', notifEnabled: '✅ Notifikasi Aktif',
+        notifDenied: '🔕 Disekat (Penggera Bunyi)', notifFallback: '🔔 Penggera Halaman Aktif',
+        prepBadge: 'Persediaan', timedBadge: '⏱ Pemasa',
+        statusRunning: 'Berjalan...', statusPaused: 'Dijeda', statusDone: 'Selesai',
+        statusSuggested: (d) => `Cadangan: ${d}`,
+        btnStart: '▶ Mula', btnPause: '⏸ Jeda', btnResume: '▶ Sambung', btnRestart: '↻ Ulang',
+        btnReset: 'Reset',
+        adjustLabel: 'Laras masa:', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'Jeda', floatingResume: 'Sambung', floatingJump: 'Lihat',
+        stepPrefix: (n, t) => `Langkah ${n}: ${t}`,
+        stepShort: (n, t) => `Langkah ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · Masa Tamat!`,
+        timeUpTab: (name) => `🔔 Tamat! - ${name}`,
+        stopAlarm: 'Faham, Henti Penggera',
+        stopAndNext: (t, mmss) => `Henti & Mula "${t}" (${mmss})`,
+        tipPrefix: 'Tip: ',
+        fmtMin: (m) => `${m} min`,
+        fmtMinSec: (m, s) => `${m}m ${s}s`,
+        tempWordFridge: 'sejuk', tempWordRoom: 'suhu bilik',
+        manyEggsNote: (n) => ` (Untuk ${n} biji, guna periuk luas dan air mencukupi supaya telur tidak bertindih.)`,
+        toastTestSound: 'Bunyi diuji — penggera akan berbunyi bila masa tamat',
+        toastMuted: 'Disenyapkan (pop-up skrin masih dipapar)',
+        toastUnmuted: 'Bunyi penggera diaktifkan',
+        toastNotifUnsupported: 'Notifikasi sistem tidak disokong; bunyi & pop-up tetap aktif',
+        toastNotifAlready: 'Notifikasi sudah aktif',
+        toastNotifOk: 'Notifikasi berjaya diaktifkan!',
+        toastNotifDenied: 'Notifikasi ditolak; bunyi & pop-up tetap aktif',
+        toastReset: 'Kemajuan dan pemasa diset semula',
+        toastNextStarted: 'Pemasa langkah seterusnya dimulakan',
+        presets: {
+          onsen: {
+            name: 'Telur Onsen', shortDesc: 'Putih lembut bak tauhu, kuning cair',
+            desc: 'Putih telur sangat lembut seperti tauhu dan kuning pekat cair, sesuai dengan kicap atau ramen.',
+            method: 'Rendam Tutup Api',
+            tip: 'Sasarkan suhu air ~68–70°C dengan mencampur air suhu bilik dan tutup periuk rapat.',
+            steps: {
+              prep: (ctx) => ({ title: 'Didihkan air & sedia air sejuk', detail: `Didihkan ${ctx.boilLabel} air untuk ${ctx.count} biji telur dan sediakan semangkuk air biasa.` }),
+              drop: (ctx) => ({ title: 'Tutup api, campur air & masuk telur', detail: `Tutup api, tuang ${ctx.coolWaterMl}ml air suhu bilik (~70°C), masukkan ${ctx.count} biji telur ${ctx.tempWord} perlahan dan tutup periuk.` }),
+              cook: () => ({ title: 'Rendam bertutup', detail: 'Biarkan bertutup tanpa api, jangan buka penutup.', doneHint: 'Telur Onsen siap! Angkat masuk ke air sejuk seketika.' }),
+              cool: () => ({ title: 'Sejukkan seketika', detail: 'Rendam dalam air sejuk sebentar sebelum dipecahkan.', doneHint: 'Siap! Pecahkan dan hidang dengan kicap.' })
+            }
+          },
+          runny: {
+            name: 'Separuh Masak Cair', shortDesc: 'Putih masak, kuning cair penuh',
+            desc: 'Putih telur baru mengeras lembut dengan kuning keemasan cair sepenuhnya.',
+            method: 'Air Mendidih',
+            tip: 'Segera rendam dalam air ais sebaik penggera berbunyi supaya tidak terlebih masak.',
+            steps: {
+              boil: () => ({ title: 'Didihkan air mencukupi', detail: 'Didihkan air sehingga menenggelami telur dan sediakan air ais.' }),
+              drop: (ctx) => ({ title: 'Kecilkan api & masukkan telur', detail: `Perlahankan ke reneh lembut dan turunkan telur ${ctx.tempWord} guna senduk.` }),
+              cook: () => ({ title: 'Reneh lembut', detail: 'Kekalkan reneh perlahan dan tekan Mula.', doneHint: 'Siap! Segera pindah ke air ais!' }),
+              cool: () => ({ title: 'Rendam air ais', detail: 'Sejukkan segera supaya henti masak dan mudah dikupas.', doneHint: 'Siap disejukkan! Kupas dari hujung bulat.' })
+            }
+          },
+          jammy: {
+            name: 'Telur Ramen (Jammy)', shortDesc: 'Kuning separa cair berkrim',
+            desc: 'Putih kenyal dengan kuning pekat berkrim di tengah, kegemaran ramen.',
+            method: 'Air Mendidih',
+            tip: 'Boleh diperap dalam kicap dan mirin 6–12 jam dalam peti sejuk.',
+            steps: {
+              boil: () => ({ title: 'Didih air & sedia ais', detail: 'Didihkan air dan sediakan mangkuk berisi air ais.' }),
+              drop: (ctx) => ({ title: 'Masukkan perlahan', detail: `Reneh perlahan dan masukkan telur ${ctx.tempWord} dengan senduk.` }),
+              cook: () => ({ title: 'Reneh tanpa penutup', detail: 'Kekalkan api sederhana kecil hingga pemasa tamat.', doneHint: 'Telur ramen siap! Masuk ke air ais segera!' }),
+              cool: () => ({ title: 'Rendaman air ais', detail: 'Rendam dalam air ais supaya kulit tanggal dengan licin.', doneHint: 'Siap dikupas dan dibelah!' })
+            }
+          },
+          medium: {
+            name: 'Sederhana Lembut', shortDesc: 'Kuning masak lembap, tak kering',
+            desc: 'Putih pejal dan kuning masak sepenuhnya tapi masih lembap, sesuai untuk salad & sandwic.',
+            method: 'Air Mendidih',
+            tip: 'Tidak mudah hancur bila dipotong untuk salad telur.',
+            steps: {
+              boil: () => ({ title: 'Didihkan air', detail: 'Didihkan air mencukupi untuk menenggelami telur.' }),
+              drop: (ctx) => ({ title: 'Masukkan telur', detail: `Perlahankan api dan masukkan telur ${ctx.tempWord} perlahan-lahan.` }),
+              cook: () => ({ title: 'Reneh stabil', detail: 'Reneh lembut sehingga masa tamat.', doneHint: 'Siap direbus! Rendam dalam air sejuk.' }),
+              cool: () => ({ title: 'Sejukkan dalam air sejuk', detail: 'Rendam air sejuk untuk mudah dikupas.', doneHint: 'Siap untuk dinikmati!' })
+            }
+          },
+          hard: {
+            name: 'Telur Rebus Penuh', shortDesc: 'Putih pejal, kuning masak penuh',
+            desc: 'Putih kenyal dan kuning masak penuh gebu tanpa lingkaran hijau.',
+            method: 'Air Mendidih',
+            tip: 'Jangan rebus lebih 13 minit dan sentiasa sejukkan dalam air sejuk.',
+            steps: {
+              boil: () => ({ title: 'Didihkan air mencukupi', detail: 'Isi air menutupi telur dan didihkan.' }),
+              drop: (ctx) => ({ title: 'Masukkan telur perlahan', detail: `Reneh lembut dan masukkan telur ${ctx.tempWord}.` }),
+              cook: () => ({ title: 'Rebus hingga masak penuh', detail: 'Elakkan gelegak kuat agar kulit tidak retak.', doneHint: 'Telur rebus penuh siap! Sejukkan dalam air sejuk.' }),
+              cool: () => ({ title: 'Sejukkan sepenuhnya', detail: 'Rendam air sejuk supaya licin dikupas.', doneHint: 'Selesai! Selamat menjamu selera.' })
+            }
+          }
+        }
+      },
+
+      ar: {
+        dir: 'rtl', htmlLang: 'ar',
+        pageTitle: 'مؤقت سلق البيض المثالي · حاسبة النضج',
+        appTitle: 'مؤقت سلق البيض المثالي',
+        appSubtitle: 'حساب دقيق لوقت السلق حسب الحرارة والعدد ودرجة النضج مع منبه',
+        sounds: { chime: '🔔 جرس نقي', beep: '⏱️ صفارة كلاسيكية', melody: '🎵 نغمة هادئة' },
+        testSound: 'تجربة',
+        step1Heading: 'درجة حرارة البيض الأولية',
+        fridgeTitle: 'من الثلاجة مباشرة', fridgeSub: 'حوالي 4°م · بيض بارد',
+        roomTitle: 'درجة حرارة الغرفة', roomSub: 'حوالي 22°م · بيض معتدل',
+        sizeLabel: 'حجم البيض (اختياري)',
+        sizes: { small: 'صغير <53g', medium: 'متوسط 53–63g', large: 'كبير >63g' },
+        countLabel: 'عدد البيضات',
+        countUnit: (n) => `${n} بيضة`,
+        tempDiffFridge: (d) => `البيض البارد يحتاج +${d} إضافية`,
+        tempDiffRoom: (d) => `بيض الغرفة أسرع بـ ${d}`,
+        countHintOnsenAdd: (l, s) => `تم تعديل الماء إلى ${l} وإضافة +${s} ثانية`,
+        countHintOnsen: (n, l) => `تم ضبط الماء لـ ${n} بيضات (${l} ماء مغلي)`,
+        countHintFridgeAdd: (s) => `كثرة البيض البارد تبرد الماء: تمت إضافة +${s} ثانية`,
+        countHintRoomMany: 'استخدم ماءً وفيراً؛ لا حاجة لوقت إضافي',
+        countHintDefault: '1–4 بيضات لا تحتاج وقتاً إضافياً مع ماء كافٍ',
+        step2Heading: 'اختر درجة النضج المطلوبة',
+        step2Hint: 'اضغط لإعادة حساب الخطوات والوقت',
+        summaryTimeLabel: 'مدة الطهي الأساسية',
+        step3Heading: 'خطوات التحضير والمؤقت',
+        resetAll: 'إعادة ضبط',
+        notifEnable: '🔔 تفعيل الإشعارات', notifEnabled: '✅ الإشعارات مفعلة',
+        notifDenied: '🔕 محظورة (المنبه يعمل)', notifFallback: '🔔 منبه الصفحة مفعل',
+        prepBadge: 'تحضير', timedBadge: '⏱ مؤقت',
+        statusRunning: 'جارٍ العد...', statusPaused: 'متوقف مؤقتاً', statusDone: 'مكتمل',
+        statusSuggested: (d) => `الموصى به: ${d}`,
+        btnStart: '▶ ابدأ', btnPause: '⏸ إيقاف مؤقت', btnResume: '▶ متابعة', btnRestart: '↻ إعادة',
+        btnReset: 'تصفير',
+        adjustLabel: 'تعديل:', minus15: '-15ث', plus15: '+15ث',
+        floatingPause: 'إيقاف', floatingResume: 'متابعة', floatingJump: 'عرض الخطوة',
+        stepPrefix: (n, t) => `الخطوة ${n}: ${t}`,
+        stepShort: (n, t) => `خطوة ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · انتهى الوقت!`,
+        timeUpTab: (name) => `🔔 انتهى الوقت! - ${name}`,
+        stopAlarm: 'حسناً، إيقاف المنبه',
+        stopAndNext: (t, mmss) => `إيقاف وبدء "${t}" (${mmss})`,
+        tipPrefix: 'نصيحة: ',
+        fmtMin: (m) => `${m} دقيقة`,
+        fmtMinSec: (m, s) => `${m} د ${s} ث`,
+        tempWordFridge: 'البارد', tempWordRoom: 'بدرجة حرارة الغرفة',
+        manyEggsNote: (n) => ` (لـ ${n} بيضات استخدم قدراً واسعاً وماءً وفيراً في طبقة واحدة.)`,
+        toastTestSound: 'تم اختبار الصوت — سيرن المنبه عند انتهاء الوقت',
+        toastMuted: 'تم كتم الصوت (سيظهر التنبيه المرئي)',
+        toastUnmuted: 'تم تفعيل صوت المنبه',
+        toastNotifUnsupported: 'إشعارات النظام غير متاحة هنا؛ المنبه الصوتي يعمل',
+        toastNotifAlready: 'الإشعارات مفعلة بالفعل',
+        toastNotifOk: 'تم تفعيل الإشعارات!',
+        toastNotifDenied: 'تم رفض الإشعارات؛ المنبه الصوتي يعمل',
+        toastReset: 'تمت إعادة ضبط الخطوات والمؤقت',
+        toastNextStarted: 'بدأ مؤقت الخطوة التالية',
+        presets: {
+          onsen: {
+            name: 'بيض أونسن', shortDesc: 'بياض ناعم جداً وصفار سائل',
+            desc: 'بياض حريري ناعم وصفار غني سائل، مثالي للرامن والأرز.',
+            method: 'نقع بدون نار',
+            tip: 'حافظ على حرارة الماء حول 68–70°م وأغلق الغطاء بإحكام.',
+            steps: {
+              prep: (ctx) => ({ title: 'غلي الماء وتجهيز ماء بارد', detail: `اغلِ ${ctx.boilLabel} من الماء لتغطية ${ctx.count} بيضات وجهز وعاء ماء بارد.` }),
+              drop: (ctx) => ({ title: 'أطفئ النار وأضف البيض', detail: `أطفئ النار وأضف ${ctx.coolWaterMl} مل ماء عادي (~70°م)، ثم ضع ${ctx.count} بيضات ${ctx.tempWord} برفق وغطِّ القدر.` }),
+              cook: () => ({ title: 'النقع مغطى بدون نار', detail: 'اتركه مغطى دون فتح الغطاء لطهيه بهدوء.', doneHint: 'اكتمل نقع بيض أونسن! انقله لماء بارد.' }),
+              cool: () => ({ title: 'تبريد خفيف', detail: 'ضعه في ماء بارد قليلاً ثم اكسره مباشرة للتقديم.', doneHint: 'جاهز للتقديم!' })
+            }
+          },
+          runny: {
+            name: 'برشت سائل', shortDesc: 'بياض متماسك وصفار سائل',
+            desc: 'بياض طري متماسك وصفار ذهبي سائل بالكامل.',
+            method: 'ماء مغلي',
+            tip: 'انقله فوراً للماء المثلج عند انتهاء الوقت لوقف الطهي.',
+            steps: {
+              boil: () => ({ title: 'غلي ماء وفير', detail: 'اغلِ كمية كافية من الماء وجهّز حمام ماء مثلج.' }),
+              drop: (ctx) => ({ title: 'إنزال البيض برفق', detail: `خفف النار لغليان هادئ وأنزل البيض ${ctx.tempWord} بملعقة.` }),
+              cook: () => ({ title: 'سلق على نار هادئة', detail: 'حافظ على غليان خفيف واضغط ابدأ.', doneHint: 'انتهى السلق! انقله فوراً للماء المثلج!' }),
+              cool: () => ({ title: 'تبريد بالماء المثلج', detail: 'برده فوراً لوقف النضج وتسهيل التقشير.', doneHint: 'تم التبريد! جاهز للتقشير.' })
+            }
+          },
+          jammy: {
+            name: 'بيض رامن كريمي', shortDesc: 'صفار كريمي نصف سائل',
+            desc: 'بياض متماسك وصفار كريمي لامع نصف سائل، مثالي للرامن.',
+            method: 'ماء مغلي',
+            tip: 'يمكن تتبيله في صلصة الصويا بعد التقشير.',
+            steps: {
+              boil: () => ({ title: 'غلي الماء وتجهيز الثلج', detail: 'اغلِ ماءً كافياً وجهز وعاء ماء مثلج.' }),
+              drop: (ctx) => ({ title: 'وضع البيض بهدوء', detail: `خفف النار وأنزل البيض ${ctx.tempWord} برفق لمنع التشقق.` }),
+              cook: () => ({ title: 'سلق هادئ بدون غطاء', detail: 'اتركه يغلي برفق حتى ينتهي المؤقت.', doneHint: 'البيض الكريمي جاهز! للماء المثلج فوراً!' }),
+              cool: () => ({ title: 'نقع في الماء المثلج', detail: 'انقعه لسهولة التقشير دون تمزق.', doneHint: 'جاهز للتقشير والتقطيع!' })
+            }
+          },
+          medium: {
+            name: 'نصف مسلوق ناعم', shortDesc: 'صفار متماسك ورطب',
+            desc: 'بياض متماسك وصفار ناضج ورطب غير جاف، رائع للسلطات والسندويشات.',
+            method: 'ماء مغلي',
+            tip: 'يتقطع بنظافة دون تفتت في السلطات.',
+            steps: {
+              boil: () => ({ title: 'غلي الماء', detail: 'اغلِ ماءً يكفي لتغطية البيض.' }),
+              drop: (ctx) => ({ title: 'إضافة البيض', detail: `خفف النار وأنزل البيض ${ctx.tempWord} بهدوء.` }),
+              cook: () => ({ title: 'سلق منتظم', detail: 'حافظ على غليان هادئ حتى النهاية.', doneHint: 'انتهى السلق! انقله للماء البارد.' }),
+              cool: () => ({ title: 'تبريد بالماء البارد', detail: 'برده في ماء بارد ليسهل تقشيره.', doneHint: 'جاهز للأكل!' })
+            }
+          },
+          hard: {
+            name: 'مسلوق كامل', shortDesc: 'بياض متماسك وصفار ناضج',
+            desc: 'بياض متماسك وصفار ناضج تماماً بلون أصفر نقي بدون حلقة خضراء.',
+            method: 'ماء مغلي',
+            tip: 'لا تسلقه أكثر من 13 دقيقة وبرده جيداً بالماء البارد.',
+            steps: {
+              boil: () => ({ title: 'غلي ماء وفير', detail: 'املأ القدر بماء كافٍ واغله.' }),
+              drop: (ctx) => ({ title: 'وضع البيض برفق', detail: `خفف النار وضع البيض ${ctx.tempWord} بملعقة.` }),
+              cook: () => ({ title: 'السلق حتى النضج الكامل', detail: 'حافظ على غليان هادئ لتجنب الكسر.', doneHint: 'البيض المسلوق جاهز! برده بالماء البارد.' }),
+              cool: () => ({ title: 'تبريد تام', detail: 'اتركه في الماء البارد لتقشير سهل ونظيف.', doneHint: 'بالهناء والشفاء!' })
+            }
+          }
+        }
+      },
+
+      hi: {
+        dir: 'ltr', htmlLang: 'hi',
+        pageTitle: 'परफेक्ट एग टाइमर · अंडा उबालने का कैलकुलेटर',
+        appTitle: 'परफेक्ट एग टाइमर',
+        appSubtitle: 'तापमान, संख्या और पसंद के अनुसार सटीक समय व अलार्म',
+        sounds: { chime: '🔔 घंटी', beep: '⏱️ क्लासिक बीप', melody: '🎵 मधुर धुन' },
+        testSound: 'टेस्ट',
+        step1Heading: 'अंडे का शुरुआती तापमान चुनें',
+        fridgeTitle: 'फ्रिज से निकाला हुआ', fridgeSub: '~4°C · ठंडा अंडा',
+        roomTitle: 'रूम टेम्परेचर', roomSub: '~22°C · सामान्य तापमान',
+        sizeLabel: 'अंडे का आकार (वैकल्पिक)',
+        sizes: { small: 'छोटा <53g', medium: 'मध्यम 53–63g', large: 'बड़ा >63g' },
+        countLabel: 'अंडों की संख्या',
+        countUnit: (n) => `${n} अंडे`,
+        tempDiffFridge: (d) => `ठंडे अंडों को +${d} अधिक समय लगता है`,
+        tempDiffRoom: (d) => `सामान्य अंडों को ${d} कम समय लगता है`,
+        countHintOnsenAdd: (l, s) => `पानी ${l} किया गया, +${s} सेकंड जोड़े गए`,
+        countHintOnsen: (n, l) => `${n} अंडों के लिए पानी (${l} उबलता पानी)`,
+        countHintFridgeAdd: (s) => `अधिक ठंडे अंडे पानी ठंडा करते हैं: +${s}s`,
+        countHintRoomMany: 'पर्याप्त पानी रखें; अतिरिक्त समय की ज़रूरत नहीं',
+        countHintDefault: '1–4 उबले अंडों के लिए अतिरिक्त समय नहीं चाहिए',
+        step2Heading: 'अपनी पसंद का पकाव चुनें',
+        step2Hint: 'समय और चरण बदलने के लिए टैप करें',
+        summaryTimeLabel: 'मुख्य पकाने का समय',
+        step3Heading: 'चरण और टाइमर',
+        resetAll: 'रीसेट',
+        notifEnable: '🔔 नोटिफिकेशन चालू करें', notifEnabled: '✅ नोटिफिकेशन चालू',
+        notifDenied: '🔕 ब्लॉक (अलार्म बजेगा)', notifFallback: '🔔 पेज अलार्म चालू',
+        prepBadge: 'तैयारी', timedBadge: '⏱ टाइमर',
+        statusRunning: 'चल रहा है...', statusPaused: 'रुका हुआ', statusDone: 'पूरा हुआ',
+        statusSuggested: (d) => `सुझाया गया: ${d}`,
+        btnStart: '▶ शुरू करें', btnPause: '⏸ रोकें', btnResume: '▶ जारी रखें', btnRestart: '↻ फिर से',
+        btnReset: 'रीसेट',
+        adjustLabel: 'समय बदलें:', minus15: '-15s', plus15: '+15s',
+        floatingPause: 'रोकें', floatingResume: 'जारी', floatingJump: 'चरण देखें',
+        stepPrefix: (n, t) => `चरण ${n}: ${t}`,
+        stepShort: (n, t) => `चरण ${n} · ${t}`,
+        timeUpTitle: (name) => `${name} · समय पूरा हुआ!`,
+        timeUpTab: (name) => `🔔 समय पूरा! - ${name}`,
+        stopAlarm: 'ठीक है, अलार्म बंद करें',
+        stopAndNext: (t, mmss) => `रोकें और "${t}" शुरू करें (${mmss})`,
+        tipPrefix: 'टिप: ',
+        fmtMin: (m) => `${m} मिनट`,
+        fmtMinSec: (m, s) => `${m} मि ${s} से`,
+        tempWordFridge: 'ठंडे', tempWordRoom: 'सामान्य तापमान के',
+        manyEggsNote: (n) => ` (${n} अंडों के लिए चौड़े बर्तन में भरपूर पानी लें।)`,
+        toastTestSound: 'आवाज़ जांची गई — समय पूरा होने पर अलार्म बजेगा',
+        toastMuted: 'म्यूट किया गया (स्क्रीन अलर्ट दिखेगा)',
+        toastUnmuted: 'अलार्म आवाज़ चालू की गई',
+        toastNotifUnsupported: 'सिस्टम नोटिफिकेशन उपलब्ध नहीं; आवाज़ और पॉपअप काम करेंगे',
+        toastNotifAlready: 'नोटिफिकेशन पहले से चालू हैं',
+        toastNotifOk: 'नोटिफिकेशन चालू हो गए!',
+        toastNotifDenied: 'अस्वीकृत; आवाज़ और पॉपअप काम करेंगे',
+        toastReset: 'प्रगति और टाइमर रीसेट किए गए',
+        toastNextStarted: 'अगले चरण का टाइमर शुरू हुआ',
+        presets: {
+          onsen: {
+            name: 'ऑनसेन एग', shortDesc: 'रेशमी सफेदी, तरल ज़र्दी',
+            desc: 'कस्टर्ड जैसी मुलायम सफेदी और गाढ़ी तरल ज़र्दी, नूडल्स या चावल के लिए बढ़िया।',
+            method: 'बिना आंच भाप',
+            tip: 'पानी ~68–70°C रखें और ढक्कन बंद रहने दें।',
+            steps: {
+              prep: (ctx) => ({ title: 'पानी उबालें', detail: `${ctx.count} अंडों के लिए ${ctx.boilLabel} पानी उबालें और ठंडा पानी तैयार रखें।` }),
+              drop: (ctx) => ({ title: 'गैस बंद कर अंडे डालें', detail: `गैस बंद करें, ${ctx.coolWaterMl}ml सामान्य पानी मिलाएं (~70°C), ${ctx.count} ${ctx.tempWord} अंडे डालें और ढक दें।` }),
+              cook: () => ({ title: 'ढककर छोड़ दें', detail: 'बिना ढक्कन खोले धीरे-धीरे पकने दें।', doneHint: 'ऑनसेन एग तैयार! ठंडे पानी में निकालें।' }),
+              cool: () => ({ title: 'हल्का ठंडा करें', detail: 'ठंडे पानी में थोड़ा रखें, फिर फोड़कर परोसें।', doneHint: 'परोसने के लिए तैयार!' })
+            }
+          },
+          runny: {
+            name: 'सॉफ्ट बॉइल्ड', shortDesc: 'पकी सफेदी, तरल ज़र्दी',
+            desc: 'नरम सफेदी और पूरी तरह तरल सुनहरी ज़र्दी।',
+            method: 'उबलता पानी',
+            tip: 'अलार्म बजते ही बर्फ के पानी में डालें ताकि ज़्यादा न पके।',
+            steps: {
+              boil: () => ({ title: 'भरपूर पानी उबालें', detail: 'अंडे डूबने जितना पानी उबालें और बर्फ का पानी तैयार रखें।' }),
+              drop: (ctx) => ({ title: 'धीरे से अंडे डालें', detail: `आंच धीमी करें और चम्मच से ${ctx.tempWord} अंडे धीरे से डालें।` }),
+              cook: () => ({ title: 'धीमी उबाल पर पकाएं', detail: 'हल्की उबाल बनाए रखें और टाइमर शुरू करें।', doneHint: 'पक गया! तुरंत बर्फ के पानी में डालें!' }),
+              cool: () => ({ title: 'बर्फ के पानी में ठंडा करें', detail: 'तुरंत ठंडा करने से छिलका आसानी से उतरता है।', doneHint: 'ठंडा हो गया! छीलकर आनंद लें।' })
+            }
+          },
+          jammy: {
+            name: 'जैमी रामेन एग', shortDesc: 'गाढ़ी मलाईदार ज़र्दी',
+            desc: 'लचीली सफेदी और बीच में गाढ़ी, चमकदार ज़र्दी।',
+            method: 'उबलता पानी',
+            tip: 'रामेन या सलाद के लिए सबसे पसंदीदा बनावट।',
+            steps: {
+              boil: () => ({ title: 'पानी उबालें और बर्फ रखें', detail: 'पानी उबालें और बर्फ का पानी तैयार करें।' }),
+              drop: (ctx) => ({ title: 'धीरे से डालें', detail: `धीमी उबाल पर ${ctx.tempWord} अंडे आराम से डालें।` }),
+              cook: () => ({ title: 'बिना ढके पकाएं', detail: 'मध्यम-धीमी आंच पर टाइमर पूरा होने तक पकाएं।', doneHint: 'जैमी एग तैयार! तुरंत बर्फ के पानी में डालें!' }),
+              cool: () => ({ title: 'बर्फ के पानी में भिगोएं', detail: 'छिलका साफ उतरने के लिए ठंडा करें।', doneHint: 'छीलने और काटने के लिए तैयार!' })
+            }
+          },
+          medium: {
+            name: 'मीडियम बॉइल्ड', shortDesc: 'नम और मलाईदार ज़र्दी',
+            desc: 'सख्त सफेदी और पूरी पकी लेकिन नम ज़र्दी — सैंडविच व सलाद के लिए बढ़िया।',
+            method: 'उबलता पानी',
+            tip: 'काटने पर बिखरता नहीं और सूखा नहीं लगता।',
+            steps: {
+              boil: () => ({ title: 'पानी उबालें', detail: 'अंडे डूबने जितना पानी उबालें।' }),
+              drop: (ctx) => ({ title: 'अंडे डालें', detail: `आंच धीमी कर ${ctx.tempWord} अंडे डालें।` }),
+              cook: () => ({ title: 'स्थिर उबाल पर पकाएं', detail: 'समय पूरा होने तक हल्की उबाल रखें।', doneHint: 'पक गया! ठंडे पानी में निकालें।' }),
+              cool: () => ({ title: 'ठंडे पानी में रखें', detail: 'आसानी से छीलने के लिए ठंडा करें।', doneHint: 'परोसने के लिए तैयार!' })
+            }
+          },
+          hard: {
+            name: 'हार्ड बॉइल्ड', shortDesc: 'पूरी तरह पका और नरम',
+            desc: 'सख्त सफेदी और पूरी तरह पकी पीली ज़र्दी, बिना हरे घेरे के।',
+            method: 'उबलता पानी',
+            tip: '13 मिनट से ज़्यादा न उबालें और ठंडे पानी में ज़रूर डालें।',
+            steps: {
+              boil: () => ({ title: 'भरपूर पानी उबालें', detail: 'बर्तन में पर्याप्त पानी उबालें।' }),
+              drop: (ctx) => ({ title: 'अंडे डालें', detail: `आंच कम करें और ${ctx.tempWord} अंडे धीरे डालें।` }),
+              cook: () => ({ title: 'पूरा पकाएं', detail: 'अंडे फटने से बचाने के लिए हल्की उबाल रखें।', doneHint: 'हार्ड बॉइल्ड तैयार! ठंडे पानी में डालें।' }),
+              cool: () => ({ title: 'अच्छी तरह ठंडा करें', detail: 'ठंडे पानी में रखने से छिलका साफ उतरता है।', doneHint: 'तैयार है! आनंद लें।' })
+            }
+          }
+        }
       }
+    };
+
+    // ==============================
+    // 2. Egg Doneness Presets (Physics & Visuals)
+    // ==============================
+    const SIZE_DELTA = { small: -30, medium: 0, large: 45 };
+
+    const EGG_PRESETS = [
+      { id: 'onsen',  yolkColor: '#F59E0B', yolkInner: '#FBBF24', whiteOpacity: 0.72, yolkRadius: 10.5, cookSec: { fridge: 17 * 60, room: 14 * 60 }, coolSec: 2 * 60, stepIds: ['prep', 'drop', 'cook', 'cool'] },
+      { id: 'runny',  yolkColor: '#F59E0B', yolkInner: '#FDE047', whiteOpacity: 0.94, yolkRadius: 10.0, cookSec: { fridge: 6 * 60,  room: 5 * 60  }, coolSec: 3 * 60, stepIds: ['boil', 'drop', 'cook', 'cool'] },
+      { id: 'jammy',  yolkColor: '#EA580C', yolkInner: '#F59E0B', whiteOpacity: 1.00, yolkRadius: 9.8,  cookSec: { fridge: 7 * 60,  room: 6 * 60  }, coolSec: 3 * 60, stepIds: ['boil', 'drop', 'cook', 'cool'] },
+      { id: 'medium', yolkColor: '#F59E0B', yolkInner: '#FBBF24', whiteOpacity: 1.00, yolkRadius: 9.5,  cookSec: { fridge: 9 * 60,  room: 8 * 60  }, coolSec: 3 * 60, stepIds: ['boil', 'drop', 'cook', 'cool'] },
+      { id: 'hard',   yolkColor: '#FACC15', yolkInner: '#FEF08A', whiteOpacity: 1.00, yolkRadius: 9.5,  cookSec: { fridge: 11 * 60 + 30, room: 10 * 60 }, coolSec: 4 * 60, stepIds: ['boil', 'drop', 'cook', 'cool'] }
     ];
 
     // ==============================
-    // 2. Application State
+    // 3. Application State
     // ==============================
     const state = {
-      temp: 'fridge',        // 'fridge' | 'room'
-      size: 'medium',        // 'small' | 'medium' | 'large'
-      count: 2,              // 1..12 eggs
-      donenessId: 'jammy',   // preset id
-      soundStyle: 'chime',   // 'chime' | 'beep' | 'melody'
+      lang: 'zh',
+      temp: 'fridge',
+      size: 'medium',
+      count: 2,
+      donenessId: 'jammy',
+      soundStyle: 'chime',
       muted: false,
-      completedSteps: {},    // { [stepKey]: true }
-      timers: {},            // { [stepKey]: { totalSec, remainingSec, status: 'idle'|'running'|'paused'|'done' } }
+      completedSteps: {},
+      timers: {},
       activeTimerKey: null,
       intervalId: null,
       alarmLoopId: null,
@@ -536,12 +1627,10 @@
       ringingStepKey: null
     };
 
-    const DEFAULT_TITLE = document.title;
-
-    // Load saved preferences safely
     try {
       const saved = JSON.parse(localStorage.getItem('egg_timer_prefs_v1') || 'null');
       if (saved) {
+        if (saved.lang && I18N[saved.lang]) state.lang = saved.lang;
         if (saved.temp === 'fridge' || saved.temp === 'room') state.temp = saved.temp;
         if (['small', 'medium', 'large'].includes(saved.size)) state.size = saved.size;
         if (Number.isInteger(saved.count) && saved.count >= 1 && saved.count <= 12) state.count = saved.count;
@@ -553,6 +1642,7 @@
     function savePrefs() {
       try {
         localStorage.setItem('egg_timer_prefs_v1', JSON.stringify({
+          lang: state.lang,
           temp: state.temp,
           size: state.size,
           count: state.count,
@@ -563,10 +1653,19 @@
     }
 
     // ==============================
-    // 3. Helper Functions
+    // 4. Helper Functions
     // ==============================
+    function t() {
+      return I18N[state.lang] || I18N.zh;
+    }
+
     function getPreset() {
       return EGG_PRESETS.find(p => p.id === state.donenessId) || EGG_PRESETS[2];
+    }
+
+    function getPresetText(presetId) {
+      const dict = t();
+      return dict.presets[presetId] || I18N.zh.presets[presetId];
     }
 
     function getCountDeltaSec(preset) {
@@ -584,15 +1683,43 @@
       return Math.max(60, base + sizeDelta + countDelta);
     }
 
+    function getOnsenWaterInfo() {
+      const boilMl = 1000 + Math.max(0, state.count - 2) * 250;
+      const boilNum = (boilMl / 1000).toFixed(boilMl % 1000 === 0 ? 0 : 2).replace(/0$/, '');
+      const boilLabel = state.lang === 'zh' ? `${boilNum} 升` : `${boilNum}L`;
+      const ratio = (state.temp === 'fridge' && state.count >= 3) ? 0.15 : 0.2;
+      const coolWaterMl = Math.max(150, Math.round((boilMl * ratio) / 50) * 50);
+      return { boilLabel, coolWaterMl };
+    }
+
     function getCurrentSteps() {
+      const dict = t();
       const preset = getPreset();
+      const pText = getPresetText(preset.id);
       const cookSec = getCalculatedCookSec(preset);
-      const steps = preset.buildSteps(state.temp, cookSec, preset.coolSec, state.count);
-      if (preset.id !== 'onsen' && state.count >= 5 && steps[0]) {
-        steps[0] = {
-          ...steps[0],
-          detail: `${steps[0].detail}（一次煮 ${state.count} 颗建议用宽口深锅多放水，确保鸡蛋单层铺开，下蛋后尽快恢复微沸。）`
+      const { boilLabel, coolWaterMl } = getOnsenWaterInfo();
+      const ctx = {
+        count: state.count,
+        tempWord: state.temp === 'fridge' ? dict.tempWordFridge : dict.tempWordRoom,
+        boilLabel,
+        coolWaterMl
+      };
+
+      const steps = preset.stepIds.map((sid) => {
+        const info = pText.steps[sid](ctx);
+        const isTimed = sid === 'cook' || sid === 'cool';
+        return {
+          id: sid,
+          title: info.title,
+          detail: info.detail,
+          timed: isTimed,
+          durationSec: sid === 'cook' ? cookSec : sid === 'cool' ? preset.coolSec : 0,
+          doneHint: info.doneHint || ''
         };
+      });
+
+      if (preset.id !== 'onsen' && state.count >= 5 && steps[0]) {
+        steps[0].detail = `${steps[0].detail}${dict.manyEggsNote(state.count)}`;
       }
       return steps;
     }
@@ -609,11 +1736,11 @@
     }
 
     function formatHumanDuration(totalSeconds) {
+      const dict = t();
       const s = Math.max(0, Math.round(totalSeconds));
       const mins = Math.floor(s / 60);
       const secs = s % 60;
-      if (secs === 0) return `${mins} 分钟`;
-      return `${mins} 分 ${secs} 秒`;
+      return secs === 0 ? dict.fmtMin(mins) : dict.fmtMinSec(mins, secs);
     }
 
     function createEggSvg(preset, sizeClass = 'w-11 h-12') {
@@ -639,8 +1766,7 @@
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-msg');
-      msgEl.textContent = msg;
+      document.getElementById('toast-msg').textContent = msg;
       el.classList.remove('opacity-0');
       el.classList.add('opacity-100');
       if (toastTimer) clearTimeout(toastTimer);
@@ -651,14 +1777,12 @@
     }
 
     // ==============================
-    // 4. Web Audio Synthesizer & Notifications
+    // 5. Web Audio Synthesizer & Notifications
     // ==============================
     function ensureAudioContext() {
       if (!state.audioCtx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          state.audioCtx = new AudioCtx();
-        }
+        if (AudioCtx) state.audioCtx = new AudioCtx();
       }
       if (state.audioCtx && state.audioCtx.state === 'suspended') {
         state.audioCtx.resume().catch(() => {});
@@ -670,11 +1794,9 @@
       if (state.muted) return;
       const ctx = ensureAudioContext();
       if (!ctx) return;
-
       const now = ctx.currentTime;
 
       if (style === 'beep') {
-        // Classic digital kitchen timer: beep-beep-beep-beep
         [0, 0.16, 0.32, 0.48].forEach((offset) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -683,15 +1805,11 @@
           gain.gain.setValueAtTime(0.0001, now + offset);
           gain.gain.exponentialRampToValueAtTime(0.14, now + offset + 0.01);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.11);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.12);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + offset); osc.stop(now + offset + 0.12);
         });
       } else if (style === 'melody') {
-        // Soft warm arpeggio (C5 - E5 - G5 - C6)
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, i) => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
           const offset = i * 0.14;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -700,28 +1818,21 @@
           gain.gain.setValueAtTime(0.0001, now + offset);
           gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.48);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + offset); osc.stop(now + offset + 0.48);
         });
       } else {
-        // Crisp bright kitchen bell chime (double chime)
         [0, 0.32].forEach((offset) => {
-          const freqs = [1174.66, 1760]; // D6 + A6 harmonic
-          freqs.forEach((freq, idx) => {
+          [1174.66, 1760].forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, now + offset);
-            const vol = idx === 0 ? 0.22 : 0.1;
             gain.gain.setValueAtTime(0.0001, now + offset);
-            gain.gain.exponentialRampToValueAtTime(vol, now + offset + 0.012);
+            gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.22 : 0.1, now + offset + 0.012);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.42);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + offset);
-            osc.stop(now + offset + 0.45);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + offset); osc.stop(now + offset + 0.45);
           });
         });
       }
@@ -730,24 +1841,13 @@
     function startAlarmSound() {
       stopAlarmSound();
       playToneBurst();
-      state.alarmLoopId = setInterval(() => {
-        playToneBurst();
-      }, 1350);
-      // Auto-stop after 30s so it won't ring indefinitely
-      state.alarmAutoStopId = setTimeout(() => {
-        stopAlarmSound();
-      }, 30000);
+      state.alarmLoopId = setInterval(() => playToneBurst(), 1350);
+      state.alarmAutoStopId = setTimeout(() => stopAlarmSound(), 30000);
     }
 
     function stopAlarmSound() {
-      if (state.alarmLoopId) {
-        clearInterval(state.alarmLoopId);
-        state.alarmLoopId = null;
-      }
-      if (state.alarmAutoStopId) {
-        clearTimeout(state.alarmAutoStopId);
-        state.alarmAutoStopId = null;
-      }
+      if (state.alarmLoopId) { clearInterval(state.alarmLoopId); state.alarmLoopId = null; }
+      if (state.alarmAutoStopId) { clearTimeout(state.alarmAutoStopId); state.alarmAutoStopId = null; }
     }
 
     function sendSystemNotification(title, body) {
@@ -761,56 +1861,47 @@
     function updateNotifButton() {
       const btn = document.getElementById('notif-perm-btn');
       if (!btn) return;
+      const dict = t();
       try {
         if (!('Notification' in window)) {
-          btn.textContent = '🔔 页面响铃提醒';
+          btn.textContent = dict.notifFallback;
           return;
         }
         if (Notification.permission === 'granted') {
-          btn.textContent = '✅ 系统通知已开启';
+          btn.textContent = dict.notifEnabled;
           btn.classList.remove('bg-amber-100/70', 'text-amber-700');
           btn.classList.add('bg-emerald-50', 'text-emerald-700');
         } else if (Notification.permission === 'denied') {
-          btn.textContent = '🔕 通知已禁用（仍会响铃）';
+          btn.textContent = dict.notifDenied;
         } else {
-          btn.textContent = '🔔 开启系统通知';
+          btn.textContent = dict.notifEnable;
         }
       } catch (_) {
-        btn.textContent = '🔔 页面响铃提醒';
+        btn.textContent = dict.notifFallback;
       }
     }
 
     // ==============================
-    // 5. Timer Engine
+    // 6. Timer Engine
     // ==============================
     function getOrInitTimer(stepKey, durationSec) {
       if (!state.timers[stepKey]) {
-        state.timers[stepKey] = {
-          totalSec: durationSec,
-          remainingSec: durationSec,
-          status: 'idle'
-        };
+        state.timers[stepKey] = { totalSec: durationSec, remainingSec: durationSec, status: 'idle' };
       }
       return state.timers[stepKey];
     }
 
     function stopActiveInterval() {
-      if (state.intervalId) {
-        clearInterval(state.intervalId);
-        state.intervalId = null;
-      }
+      if (state.intervalId) { clearInterval(state.intervalId); state.intervalId = null; }
     }
 
     function startTimer(stepKey, durationSec) {
       ensureAudioContext();
       stopAlarmSound();
 
-      // Pause any other currently running timer
       if (state.activeTimerKey && state.activeTimerKey !== stepKey) {
         const prev = state.timers[state.activeTimerKey];
-        if (prev && prev.status === 'running') {
-          prev.status = 'paused';
-        }
+        if (prev && prev.status === 'running') prev.status = 'paused';
       }
 
       const timer = getOrInitTimer(stepKey, durationSec);
@@ -846,13 +1937,11 @@
 
     function pauseTimer(stepKey) {
       const timer = state.timers[stepKey];
-      if (!timer) return;
-      if (timer.status === 'running') {
-        timer.status = 'paused';
-        stopActiveInterval();
-        renderSteps();
-        updateFloatingBar();
-      }
+      if (!timer || timer.status !== 'running') return;
+      timer.status = 'paused';
+      stopActiveInterval();
+      renderSteps();
+      updateFloatingBar();
     }
 
     function resetTimer(stepKey, durationSec) {
@@ -860,13 +1949,9 @@
         stopActiveInterval();
         state.activeTimerKey = null;
       }
-      state.timers[stepKey] = {
-        totalSec: durationSec,
-        remainingSec: durationSec,
-        status: 'idle'
-      };
+      state.timers[stepKey] = { totalSec: durationSec, remainingSec: durationSec, status: 'idle' };
       delete state.completedSteps[stepKey];
-      document.title = DEFAULT_TITLE;
+      document.title = t().pageTitle;
       renderSteps();
       updateFloatingBar();
     }
@@ -875,12 +1960,8 @@
       const timer = getOrInitTimer(stepKey, durationSec);
       const nextRem = Math.max(5, timer.remainingSec + deltaSec);
       timer.remainingSec = nextRem;
-      if (nextRem > timer.totalSec) {
-        timer.totalSec = nextRem;
-      }
-      if (timer.status === 'done') {
-        timer.status = 'paused';
-      }
+      if (nextRem > timer.totalSec) timer.totalSec = nextRem;
+      if (timer.status === 'done') timer.status = 'paused';
       renderSteps();
       updateFloatingBar();
     }
@@ -888,44 +1969,40 @@
     function findStepByKey(stepKey) {
       const steps = getCurrentSteps();
       for (let i = 0; i < steps.length; i++) {
-        if (stepKeyFor(steps[i].id) === stepKey) {
-          return { step: steps[i], index: i, steps };
-        }
+        if (stepKeyFor(steps[i].id) === stepKey) return { step: steps[i], index: i, steps };
       }
       return null;
     }
 
     function handleTimerFinished(stepKey) {
       state.ringingStepKey = stepKey;
+      const dict = t();
       const found = findStepByKey(stepKey);
-      const preset = getPreset();
+      const pName = getPresetText(state.donenessId).name;
 
-      const stepTitle = found ? `步骤 ${found.index + 1}：${found.step.title}` : '计时步骤完成';
-      const doneHint = found && found.step.doneHint ? found.step.doneHint : '计时已结束，请进行下一步操作！';
+      const stepTitle = found ? dict.stepPrefix(found.index + 1, found.step.title) : pName;
+      const doneHint = found && found.step.doneHint ? found.step.doneHint : '';
 
-      document.title = `🔔 时间到！- ${preset.name}`;
+      document.title = dict.timeUpTab(pName);
       startAlarmSound();
-      sendSystemNotification(`⏰ ${preset.name} · 时间到！`, doneHint);
+      sendSystemNotification(`⏰ ${dict.timeUpTitle(pName)}`, doneHint);
 
-      // Populate & open Alarm Modal
-      document.getElementById('alarm-modal-title').textContent = `${preset.name} · 时间到！`;
+      document.getElementById('alarm-modal-title').textContent = dict.timeUpTitle(pName);
       document.getElementById('alarm-modal-step').textContent = stepTitle;
       document.getElementById('alarm-modal-action').textContent = doneHint;
+      document.getElementById('alarm-stop-btn').textContent = dict.stopAlarm;
 
       const nextBtn = document.getElementById('alarm-next-btn');
       let nextTimedStep = null;
       if (found) {
         for (let j = found.index + 1; j < found.steps.length; j++) {
-          if (found.steps[j].timed) {
-            nextTimedStep = found.steps[j];
-            break;
-          }
+          if (found.steps[j].timed) { nextTimedStep = found.steps[j]; break; }
         }
       }
 
       if (nextTimedStep) {
         nextBtn.classList.remove('hidden');
-        nextBtn.textContent = `停止响铃，开始「${nextTimedStep.title}」(${formatMMSS(nextTimedStep.durationSec)})`;
+        nextBtn.textContent = dict.stopAndNext(nextTimedStep.title, formatMMSS(nextTimedStep.durationSec));
         nextBtn.dataset.nextStepId = nextTimedStep.id;
         nextBtn.dataset.nextDuration = String(nextTimedStep.durationSec);
       } else {
@@ -941,68 +2018,93 @@
     function closeAlarmModal() {
       stopAlarmSound();
       document.getElementById('alarm-modal').classList.add('hidden');
-      document.title = DEFAULT_TITLE;
+      document.title = t().pageTitle;
       state.ringingStepKey = null;
     }
 
     // ==============================
-    // 6. Rendering
+    // 7. Rendering
     // ==============================
+    function renderStaticText() {
+      const dict = t();
+      document.documentElement.lang = dict.htmlLang;
+      document.documentElement.dir = dict.dir;
+      if (!state.activeTimerKey && !state.ringingStepKey) {
+        document.title = dict.pageTitle;
+      }
+
+      document.getElementById('app-title').textContent = dict.appTitle;
+      document.getElementById('app-subtitle').textContent = dict.appSubtitle;
+      document.getElementById('opt-chime').textContent = dict.sounds.chime;
+      document.getElementById('opt-beep').textContent = dict.sounds.beep;
+      document.getElementById('opt-melody').textContent = dict.sounds.melody;
+      document.getElementById('test-sound-label').textContent = dict.testSound;
+
+      document.getElementById('step1-heading').textContent = dict.step1Heading;
+      document.getElementById('fridge-title').textContent = dict.fridgeTitle;
+      document.getElementById('fridge-sub').textContent = dict.fridgeSub;
+      document.getElementById('room-title').textContent = dict.roomTitle;
+      document.getElementById('room-sub').textContent = dict.roomSub;
+      document.getElementById('size-label').textContent = dict.sizeLabel;
+      document.getElementById('size-small-btn').textContent = dict.sizes.small;
+      document.getElementById('size-medium-btn').textContent = dict.sizes.medium;
+      document.getElementById('size-large-btn').textContent = dict.sizes.large;
+      document.getElementById('count-label').textContent = dict.countLabel;
+
+      document.getElementById('step2-heading').textContent = dict.step2Heading;
+      document.getElementById('step2-hint').textContent = dict.step2Hint;
+      document.getElementById('summary-time-label').textContent = dict.summaryTimeLabel;
+      document.getElementById('step3-heading').textContent = dict.step3Heading;
+      document.getElementById('reset-all-btn').textContent = dict.resetAll;
+      document.getElementById('floating-jump-btn').textContent = dict.floatingJump;
+      document.getElementById('alarm-stop-btn').textContent = dict.stopAlarm;
+    }
+
     function renderTempAndSize() {
+      const dict = t();
       document.querySelectorAll('.temp-btn').forEach((btn) => {
         const isSelected = btn.dataset.temp === state.temp;
-        if (isSelected) {
-          btn.classList.add('border-amber-500', 'bg-amber-50/70', 'shadow-sm');
-          btn.classList.remove('border-gray-200', 'bg-white', 'hover:border-amber-300');
-        } else {
-          btn.classList.remove('border-amber-500', 'bg-amber-50/70', 'shadow-sm');
-          btn.classList.add('border-gray-200', 'bg-white', 'hover:border-amber-300');
-        }
+        btn.classList.toggle('border-amber-500', isSelected);
+        btn.classList.toggle('bg-amber-50/70', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('border-gray-200', !isSelected);
+        btn.classList.toggle('bg-white', !isSelected);
+        btn.classList.toggle('hover:border-amber-300', !isSelected);
       });
 
       document.querySelectorAll('.size-btn').forEach((btn) => {
         const isSelected = btn.dataset.size === state.size;
-        if (isSelected) {
-          btn.classList.add('bg-white', 'text-amber-800', 'shadow-sm');
-          btn.classList.remove('text-gray-600', 'hover:text-gray-900');
-        } else {
-          btn.classList.remove('bg-white', 'text-amber-800', 'shadow-sm');
-          btn.classList.add('text-gray-600', 'hover:text-gray-900');
-        }
+        btn.classList.toggle('bg-white', isSelected);
+        btn.classList.toggle('text-amber-800', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-gray-600', !isSelected);
+        btn.classList.toggle('hover:text-gray-900', !isSelected);
       });
 
       const preset = getPreset();
       const diffSec = preset.cookSec.fridge - preset.cookSec.room;
       const hintEl = document.getElementById('temp-diff-hint');
-      if (state.temp === 'fridge') {
-        hintEl.textContent = `当前为冰箱蛋，比常温多 ${formatHumanDuration(diffSec)}`;
-      } else {
-        hintEl.textContent = `当前为常温蛋，比冰箱蛋少 ${formatHumanDuration(diffSec)}`;
-      }
+      hintEl.textContent = state.temp === 'fridge'
+        ? dict.tempDiffFridge(formatHumanDuration(diffSec))
+        : dict.tempDiffRoom(formatHumanDuration(diffSec));
 
-      const countDisp = document.getElementById('count-display');
+      document.getElementById('count-display').textContent = dict.countUnit(state.count);
+      document.getElementById('count-minus-btn').disabled = state.count <= 1;
+      document.getElementById('count-plus-btn').disabled = state.count >= 12;
+
       const countHint = document.getElementById('count-adjust-hint');
-      const minusBtn = document.getElementById('count-minus-btn');
-      const plusBtn = document.getElementById('count-plus-btn');
-      if (countDisp) countDisp.textContent = `${state.count} 颗`;
-      if (minusBtn) minusBtn.disabled = state.count <= 1;
-      if (plusBtn) plusBtn.disabled = state.count >= 12;
-
-      if (countHint) {
-        const countDelta = getCountDeltaSec(preset);
-        if (preset.id === 'onsen') {
-          const boilMl = 1000 + Math.max(0, state.count - 2) * 250;
-          const boilLabel = (boilMl / 1000).toFixed(boilMl % 1000 === 0 ? 0 : 2).replace(/0$/, '') + 'L';
-          countHint.textContent = countDelta > 0
-            ? `已自动调整水量至 ${boilLabel}，并加时 +${countDelta} 秒`
-            : `已按 ${state.count} 颗自动配比水量（${boilLabel} 沸水）`;
-        } else if (countDelta > 0) {
-          countHint.textContent = `多颗冰箱蛋会拉低水温，已自动加时 +${countDelta} 秒`;
-        } else if (state.count >= 5) {
-          countHint.textContent = `常温多颗蛋请确保水量充足，基本无需加时`;
-        } else {
-          countHint.textContent = `1–4 颗沸水煮水量充足时无需额外加时`;
-        }
+      const countDelta = getCountDeltaSec(preset);
+      if (preset.id === 'onsen') {
+        const { boilLabel } = getOnsenWaterInfo();
+        countHint.textContent = countDelta > 0
+          ? dict.countHintOnsenAdd(boilLabel, countDelta)
+          : dict.countHintOnsen(state.count, boilLabel);
+      } else if (countDelta > 0) {
+        countHint.textContent = dict.countHintFridgeAdd(countDelta);
+      } else if (state.count >= 5) {
+        countHint.textContent = dict.countHintRoomMany;
+      } else {
+        countHint.textContent = dict.countHintDefault;
       }
     }
 
@@ -1010,31 +2112,35 @@
       const grid = document.getElementById('doneness-grid');
       grid.innerHTML = EGG_PRESETS.map((preset) => {
         const isActive = preset.id === state.donenessId;
+        const pText = getPresetText(preset.id);
         const cookSec = getCalculatedCookSec(preset);
         return `
           <button type="button" data-doneness="${preset.id}"
             class="egg-card ${isActive ? 'active' : 'bg-white border-amber-100 hover:border-amber-300'} border-2 rounded-2xl p-3 flex flex-col items-center text-center cursor-pointer">
             <div class="mb-1.5">${createEggSvg(preset, 'w-11 h-12')}</div>
-            <div class="font-bold text-sm text-gray-900">${preset.name}</div>
+            <div class="font-bold text-sm text-gray-900">${pText.name}</div>
             <div class="text-xs font-extrabold text-amber-600 tabular-nums mt-0.5">${formatMMSS(cookSec)}</div>
-            <div class="text-[11px] text-gray-500 mt-1 leading-tight line-clamp-2">${preset.shortDesc}</div>
+            <div class="text-[11px] text-gray-500 mt-1 leading-tight line-clamp-2">${pText.shortDesc}</div>
           </button>
         `;
       }).join('');
     }
 
     function renderSummary() {
+      const dict = t();
       const preset = getPreset();
+      const pText = getPresetText(preset.id);
       const cookSec = getCalculatedCookSec(preset);
       document.getElementById('summary-svg-wrap').innerHTML = createEggSvg(preset, 'w-12 h-14');
-      document.getElementById('summary-title').textContent = preset.name;
-      document.getElementById('summary-method-badge').textContent = preset.methodBadge;
-      document.getElementById('summary-desc').textContent = preset.desc;
+      document.getElementById('summary-title').textContent = pText.name;
+      document.getElementById('summary-method-badge').textContent = pText.method;
+      document.getElementById('summary-desc').textContent = pText.desc;
       document.getElementById('summary-main-time').textContent = formatMMSS(cookSec);
-      document.getElementById('pro-tip-text').textContent = `小贴士：${preset.tip}`;
+      document.getElementById('pro-tip-text').textContent = `${dict.tipPrefix}${pText.tip}`;
     }
 
     function renderSteps() {
+      const dict = t();
       const steps = getCurrentSteps();
       const list = document.getElementById('steps-list');
 
@@ -1053,20 +2159,20 @@
           const isFinished = timer.status === 'done';
 
           const statusLabel = isRunning
-            ? '计时中...'
+            ? dict.statusRunning
             : isPaused
-            ? '已暂停'
+            ? dict.statusPaused
             : isFinished
-            ? '已完成'
-            : `建议计时 ${formatHumanDuration(step.durationSec)}`;
+            ? dict.statusDone
+            : dict.statusSuggested(formatHumanDuration(step.durationSec));
 
           const primaryBtnText = isRunning
-            ? '⏸ 暂停计时'
+            ? dict.btnPause
             : isPaused
-            ? '▶ 继续计时'
+            ? dict.btnResume
             : isFinished
-            ? '↻ 重新计时'
-            : '▶ 开始计时';
+            ? dict.btnRestart
+            : dict.btnStart;
 
           const primaryAction = isRunning ? 'pause' : 'start';
 
@@ -1085,33 +2191,27 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                   <button type="button" data-timer-action="${primaryAction}" data-step-key="${sKey}" data-duration="${step.durationSec}"
-                    class="px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm transition ${
-                      isRunning
-                        ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                        : 'bg-amber-500 hover:bg-amber-600 text-white'
-                    }">
+                    class="px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm transition ${isRunning ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-amber-500 hover:bg-amber-600 text-white'}">
                     ${primaryBtnText}
                   </button>
                   <button type="button" data-timer-action="reset" data-step-key="${sKey}" data-duration="${step.durationSec}"
                     class="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 transition">
-                    重置
+                    ${dict.btnReset}
                   </button>
                 </div>
               </div>
 
-              <!-- Progress bar -->
               <div class="mt-3 h-2 w-full bg-white/90 rounded-full overflow-hidden border border-amber-200/50">
                 <div data-timer-bar="${sKey}" class="h-full transition-all duration-300 rounded-full ${isFinished ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${pct}%"></div>
               </div>
 
-              <!-- Quick +/- 15s micro-adjustment -->
               <div class="mt-2.5 flex items-center justify-between text-xs text-gray-500">
-                <span>微调时间：</span>
+                <span>${dict.adjustLabel}</span>
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-timer-action="minus15" data-step-key="${sKey}" data-duration="${step.durationSec}"
-                    class="px-2 py-0.5 rounded-md bg-white border border-amber-200 hover:bg-amber-100 text-amber-900 font-medium transition">-15秒</button>
+                    class="px-2 py-0.5 rounded-md bg-white border border-amber-200 hover:bg-amber-100 text-amber-900 font-medium transition">${dict.minus15}</button>
                   <button type="button" data-timer-action="plus15" data-step-key="${sKey}" data-duration="${step.durationSec}"
-                    class="px-2 py-0.5 rounded-md bg-white border border-amber-200 hover:bg-amber-100 text-amber-900 font-medium transition">+15秒</button>
+                    class="px-2 py-0.5 rounded-md bg-white border border-amber-200 hover:bg-amber-100 text-amber-900 font-medium transition">${dict.plus15}</button>
                 </div>
               </div>
             </div>
@@ -1121,7 +2221,7 @@
         return `
           <article class="bg-white rounded-2xl border ${isDone ? 'border-emerald-200 bg-emerald-50/20' : 'border-amber-100'} p-4 sm:p-5 shadow-sm transition">
             <div class="flex items-start gap-3.5">
-              <button type="button" data-toggle-done="${sKey}" aria-label="标记步骤完成"
+              <button type="button" data-toggle-done="${sKey}" aria-label="Toggle step"
                 class="mt-0.5 w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 font-bold text-xs transition ${
                   isDone
                     ? 'bg-emerald-500 border-emerald-500 text-white'
@@ -1133,8 +2233,8 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <h3 class="font-bold text-base ${isDone ? 'text-gray-400 line-through' : 'text-gray-900'}">${step.title}</h3>
                   ${step.timed
-                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏱ 需要计时</span>`
-                    : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">准备步骤</span>`
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${dict.timedBadge}</span>`
+                    : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">${dict.prepBadge}</span>`
                   }
                 </div>
                 <p class="text-xs sm:text-sm ${isDone ? 'text-gray-400' : 'text-gray-600'} mt-1.5 leading-relaxed">${step.detail}</p>
@@ -1161,56 +2261,58 @@
           : 100;
         bar.style.width = `${pct}%`;
       }
-
       updateFloatingBar();
     }
 
     function updateFloatingBar() {
+      const dict = t();
       const bar = document.getElementById('floating-timer-bar');
       const key = state.activeTimerKey;
       const timer = key ? state.timers[key] : null;
 
       if (!timer || (timer.status !== 'running' && timer.status !== 'paused')) {
         bar.classList.add('hidden');
-        if (!state.ringingStepKey) document.title = DEFAULT_TITLE;
+        if (!state.ringingStepKey) document.title = dict.pageTitle;
         return;
       }
 
       bar.classList.remove('hidden');
       const found = findStepByKey(key);
-      const label = found ? `步骤 ${found.index + 1} · ${found.step.title}` : '计时器';
+      const pName = getPresetText(state.donenessId).name;
+      const label = found ? dict.stepShort(found.index + 1, found.step.title) : pName;
       document.getElementById('floating-step-label').textContent = label;
       document.getElementById('floating-time-display').textContent = formatMMSS(timer.remainingSec);
 
       const toggleBtn = document.getElementById('floating-toggle-btn');
       const dot = document.getElementById('floating-dot');
       if (timer.status === 'running') {
-        toggleBtn.textContent = '暂停';
+        toggleBtn.textContent = dict.floatingPause;
         dot.classList.add('animate-pulse');
-        document.title = `⏰ ${formatMMSS(timer.remainingSec)} - ${getPreset().name}`;
+        document.title = `⏰ ${formatMMSS(timer.remainingSec)} - ${pName}`;
       } else {
-        toggleBtn.textContent = '继续';
+        toggleBtn.textContent = dict.floatingResume;
         dot.classList.remove('animate-pulse');
-        document.title = `⏸ ${formatMMSS(timer.remainingSec)} - ${getPreset().name}`;
+        document.title = `⏸ ${formatMMSS(timer.remainingSec)} - ${pName}`;
       }
     }
 
     function renderAll() {
+      renderStaticText();
       renderTempAndSize();
       renderDonenessGrid();
       renderSummary();
       renderSteps();
       updateFloatingBar();
       updateNotifButton();
+      document.getElementById('lang-select').value = state.lang;
       document.getElementById('sound-style-select').value = state.soundStyle;
       document.getElementById('mute-icon').textContent = state.muted ? '🔇' : '🔊';
     }
 
     // ==============================
-    // 7. Event Listeners
+    // 8. Event Listeners
     // ==============================
     function handleConfigChange(updateFn) {
-      // Stop running timer when switching egg config so timings match the new selection
       if (state.activeTimerKey && state.timers[state.activeTimerKey]?.status === 'running') {
         state.timers[state.activeTimerKey].status = 'paused';
         stopActiveInterval();
@@ -1220,6 +2322,13 @@
       savePrefs();
       renderAll();
     }
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      if (!I18N[e.target.value]) return;
+      state.lang = e.target.value;
+      savePrefs();
+      renderAll();
+    });
 
     document.querySelectorAll('.temp-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1247,10 +2356,8 @@
 
     document.getElementById('doneness-grid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-doneness]');
-      if (!btn) return;
-      const nextId = btn.dataset.doneness;
-      if (state.donenessId === nextId) return;
-      handleConfigChange(() => { state.donenessId = nextId; });
+      if (!btn || state.donenessId === btn.dataset.doneness) return;
+      handleConfigChange(() => { state.donenessId = btn.dataset.doneness; });
     });
 
     document.getElementById('steps-list').addEventListener('click', (e) => {
@@ -1267,7 +2374,6 @@
         const action = timerBtn.dataset.timerAction;
         const key = timerBtn.dataset.stepKey;
         const dur = Number(timerBtn.dataset.duration) || 60;
-
         if (action === 'start') startTimer(key, dur);
         else if (action === 'pause') pauseTimer(key);
         else if (action === 'reset') resetTimer(key, dur);
@@ -1276,13 +2382,10 @@
       }
     });
 
-    // Sound controls
     document.getElementById('sound-style-select').addEventListener('change', (e) => {
       state.soundStyle = e.target.value;
       savePrefs();
-      if (!state.muted) {
-        playToneBurst(state.soundStyle);
-      }
+      if (!state.muted) playToneBurst(state.soundStyle);
     });
 
     document.getElementById('test-sound-btn').addEventListener('click', () => {
@@ -1291,83 +2394,58 @@
         document.getElementById('mute-icon').textContent = '🔊';
       }
       playToneBurst(state.soundStyle);
-      showToast('已播放提示音，时间到将会持续响铃提醒');
+      showToast(t().toastTestSound);
     });
 
     document.getElementById('mute-toggle-btn').addEventListener('click', () => {
       state.muted = !state.muted;
       document.getElementById('mute-icon').textContent = state.muted ? '🔇' : '🔊';
-      if (state.muted) {
-        stopAlarmSound();
-        showToast('已静音（时间到仍会弹窗提醒）');
-      } else {
-        showToast('已开启提示音');
-      }
+      if (state.muted) { stopAlarmSound(); showToast(t().toastMuted); }
+      else { showToast(t().toastUnmuted); }
     });
 
-    // System Notification permission
     document.getElementById('notif-perm-btn').addEventListener('click', () => {
+      const dict = t();
       try {
-        if (!('Notification' in window)) {
-          showToast('当前环境不支持系统通知，时间到会响铃并弹窗提醒');
-          return;
-        }
-        if (Notification.permission === 'granted') {
-          showToast('系统通知已开启');
-          return;
-        }
+        if (!('Notification' in window)) { showToast(dict.toastNotifUnsupported); return; }
+        if (Notification.permission === 'granted') { showToast(dict.toastNotifAlready); return; }
         Notification.requestPermission().then((perm) => {
           updateNotifButton();
-          if (perm === 'granted') {
-            showToast('系统通知开启成功！');
-          } else {
-            showToast('未开启系统通知，时间到仍会响铃并弹窗提醒');
-          }
-        }).catch(() => {
-          showToast('时间到将会响铃并弹窗提醒');
-        });
+          showToast(perm === 'granted' ? dict.toastNotifOk : dict.toastNotifDenied);
+        }).catch(() => showToast(dict.toastNotifDenied));
       } catch (_) {
-        showToast('时间到将会响铃并弹窗提醒');
+        showToast(dict.toastNotifDenied);
       }
     });
 
-    // Reset all progress for current egg
     document.getElementById('reset-all-btn').addEventListener('click', () => {
       stopActiveInterval();
       stopAlarmSound();
-      const steps = getCurrentSteps();
-      steps.forEach((s) => {
+      getCurrentSteps().forEach((s) => {
         const k = stepKeyFor(s.id);
         delete state.completedSteps[k];
         delete state.timers[k];
       });
       state.activeTimerKey = null;
-      document.title = DEFAULT_TITLE;
+      document.title = t().pageTitle;
       renderSteps();
       updateFloatingBar();
-      showToast('已重置当前步骤与计时器');
+      showToast(t().toastReset);
     });
 
-    // Floating bar controls
     document.getElementById('floating-toggle-btn').addEventListener('click', () => {
       const key = state.activeTimerKey;
       if (!key || !state.timers[key]) return;
       const timer = state.timers[key];
-      if (timer.status === 'running') {
-        pauseTimer(key);
-      } else {
-        startTimer(key, timer.totalSec);
-      }
+      if (timer.status === 'running') pauseTimer(key);
+      else startTimer(key, timer.totalSec);
     });
 
     document.getElementById('floating-jump-btn').addEventListener('click', () => {
       document.getElementById('steps-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Alarm Modal buttons
-    document.getElementById('alarm-stop-btn').addEventListener('click', () => {
-      closeAlarmModal();
-    });
+    document.getElementById('alarm-stop-btn').addEventListener('click', () => closeAlarmModal());
 
     document.getElementById('alarm-next-btn').addEventListener('click', (e) => {
       const nextStepId = e.currentTarget.dataset.nextStepId;
@@ -1375,11 +2453,10 @@
       closeAlarmModal();
       if (nextStepId) {
         startTimer(stepKeyFor(nextStepId), nextDuration);
-        showToast('已自动开始下一步计时');
+        showToast(t().toastNextStarted);
       }
     });
 
-    // Initial render
     renderAll();
   </script>
 </body>
