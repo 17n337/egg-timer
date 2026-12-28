@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>完美煮蛋计时器 · 熟度计算与分步计时</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="煮蛋计时" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F59E0B" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -147,13 +155,27 @@
         </div>
       </div>
 
-      <!-- Optional Size Fine-tuning -->
-      <div class="pt-3 border-t border-amber-100/80 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm font-semibold text-gray-700">鸡蛋大小（可选微调）</div>
-        <div class="inline-flex bg-amber-50/80 p-1 rounded-xl border border-amber-100 gap-1" role="radiogroup" aria-label="鸡蛋大小">
-          <button type="button" data-size="small" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">小号 &lt;53g</button>
-          <button type="button" data-size="medium" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">常规 53–63g</button>
-          <button type="button" data-size="large" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">超大 &gt;63g</button>
+      <!-- Optional Size & Count Fine-tuning -->
+      <div class="pt-3 border-t border-amber-100/80 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-semibold text-gray-700">鸡蛋大小（可选微调）</div>
+          <div class="inline-flex bg-amber-50/80 p-1 rounded-xl border border-amber-100 gap-1" role="radiogroup" aria-label="鸡蛋大小">
+            <button type="button" data-size="small" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">小号 &lt;53g</button>
+            <button type="button" data-size="medium" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">常规 53–63g</button>
+            <button type="button" data-size="large" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">超大 &gt;63g</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs sm:text-sm font-semibold text-gray-700">一次煮几颗蛋</div>
+            <div id="count-adjust-hint" class="text-[11px] text-amber-700 mt-0.5">1–4 颗沸水煮无需额外加时</div>
+          </div>
+          <div class="inline-flex items-center bg-amber-50/80 p-1 rounded-xl border border-amber-100 gap-1">
+            <button id="count-minus-btn" type="button" aria-label="减少鸡蛋数量" class="w-8 h-8 rounded-lg bg-white border border-amber-200/80 hover:bg-amber-100 text-amber-900 font-bold text-base flex items-center justify-center transition">−</button>
+            <span id="count-display" class="min-w-[3.5rem] text-center text-sm font-extrabold text-gray-900 tabular-nums">2 颗</span>
+            <button id="count-plus-btn" type="button" aria-label="增加鸡蛋数量" class="w-8 h-8 rounded-lg bg-white border border-amber-200/80 hover:bg-amber-100 text-amber-900 font-bold text-base flex items-center justify-center transition">+</button>
+          </div>
         </div>
       </div>
     </section>
@@ -279,17 +301,22 @@
         cookSec: { fridge: 17 * 60, room: 14 * 60 },
         coolSec: 2 * 60,
         tip: '温泉蛋最关键的是水温（约 68–70°C）。1 升刚烧开的沸水兑入约 200ml 常温水，盖紧锅盖焖煮效果最稳定。',
-        buildSteps: (temp, cookSec, coolSec) => [
+        buildSteps: (temp, cookSec, coolSec, count = 2) => {
+          const boilMl = 1000 + Math.max(0, count - 2) * 250;
+          const boilLabel = (boilMl / 1000).toFixed(boilMl % 1000 === 0 ? 0 : 2).replace(/0$/, '') + ' 升';
+          const ratio = (temp === 'fridge' && count >= 3) ? 0.15 : 0.2;
+          const coolWaterMl = Math.max(150, Math.round((boilMl * ratio) / 50) * 50);
+          return [
           {
             id: 'prep',
             title: '烧水并准备降温冷水',
-            detail: '在锅中倒入约 1 升清水（确保能完全没过鸡蛋），大火烧至沸腾。同时准备一碗常温水备用。',
+            detail: `在锅中倒入约 ${boilLabel}清水（${count} 颗蛋需确保水量充足并完全没过），大火烧至沸腾。同时准备一碗常温水备用。`,
             timed: false
           },
           {
             id: 'drop',
             title: '关火兑冷水，轻放鸡蛋',
-            detail: `水沸腾后立即关火，倒入约 200ml 常温水将水温降至约 70°C。用勺子将${temp === 'fridge' ? '刚从冰箱取出的' : '常温'}鸡蛋轻轻放入锅中，盖紧锅盖。`,
+            detail: `水沸腾后立即关火，倒入约 ${coolWaterMl}ml 常温水将水温降至约 70°C。用勺子将 ${count} 颗${temp === 'fridge' ? '刚从冰箱取出的' : '常温'}鸡蛋轻轻放入锅中，盖紧锅盖。`,
             timed: false
           },
           {
@@ -308,7 +335,8 @@
             durationSec: coolSec,
             doneHint: '降温完成！磕开鸡蛋淋上一点日式酱油或柴鱼汁即可开动。'
           }
-        ]
+        ];
+        }
       },
       {
         id: 'runny',
@@ -494,6 +522,7 @@
     const state = {
       temp: 'fridge',        // 'fridge' | 'room'
       size: 'medium',        // 'small' | 'medium' | 'large'
+      count: 2,              // 1..12 eggs
       donenessId: 'jammy',   // preset id
       soundStyle: 'chime',   // 'chime' | 'beep' | 'melody'
       muted: false,
@@ -515,6 +544,7 @@
       if (saved) {
         if (saved.temp === 'fridge' || saved.temp === 'room') state.temp = saved.temp;
         if (['small', 'medium', 'large'].includes(saved.size)) state.size = saved.size;
+        if (Number.isInteger(saved.count) && saved.count >= 1 && saved.count <= 12) state.count = saved.count;
         if (EGG_PRESETS.some(p => p.id === saved.donenessId)) state.donenessId = saved.donenessId;
         if (['chime', 'beep', 'melody'].includes(saved.soundStyle)) state.soundStyle = saved.soundStyle;
       }
@@ -525,6 +555,7 @@
         localStorage.setItem('egg_timer_prefs_v1', JSON.stringify({
           temp: state.temp,
           size: state.size,
+          count: state.count,
           donenessId: state.donenessId,
           soundStyle: state.soundStyle
         }));
@@ -538,20 +569,36 @@
       return EGG_PRESETS.find(p => p.id === state.donenessId) || EGG_PRESETS[2];
     }
 
+    function getCountDeltaSec(preset) {
+      if (state.temp !== 'fridge') return 0;
+      if (preset.id === 'onsen') {
+        return state.count >= 3 ? Math.ceil((state.count - 2) / 2) * 30 : 0;
+      }
+      return state.count >= 5 ? Math.ceil((state.count - 4) / 2) * 15 : 0;
+    }
+
     function getCalculatedCookSec(preset) {
       const base = preset.cookSec[state.temp];
-      const delta = SIZE_DELTA[state.size] || 0;
-      return Math.max(60, base + delta);
+      const sizeDelta = SIZE_DELTA[state.size] || 0;
+      const countDelta = getCountDeltaSec(preset);
+      return Math.max(60, base + sizeDelta + countDelta);
     }
 
     function getCurrentSteps() {
       const preset = getPreset();
       const cookSec = getCalculatedCookSec(preset);
-      return preset.buildSteps(state.temp, cookSec, preset.coolSec);
+      const steps = preset.buildSteps(state.temp, cookSec, preset.coolSec, state.count);
+      if (preset.id !== 'onsen' && state.count >= 5 && steps[0]) {
+        steps[0] = {
+          ...steps[0],
+          detail: `${steps[0].detail}（一次煮 ${state.count} 颗建议用宽口深锅多放水，确保鸡蛋单层铺开，下蛋后尽快恢复微沸。）`
+        };
+      }
+      return steps;
     }
 
     function stepKeyFor(stepId) {
-      return `${state.donenessId}_${state.temp}_${state.size}_${stepId}`;
+      return `${state.donenessId}_${state.temp}_${state.size}_${state.count}_${stepId}`;
     }
 
     function formatMMSS(totalSeconds) {
@@ -932,6 +979,31 @@
       } else {
         hintEl.textContent = `当前为常温蛋，比冰箱蛋少 ${formatHumanDuration(diffSec)}`;
       }
+
+      const countDisp = document.getElementById('count-display');
+      const countHint = document.getElementById('count-adjust-hint');
+      const minusBtn = document.getElementById('count-minus-btn');
+      const plusBtn = document.getElementById('count-plus-btn');
+      if (countDisp) countDisp.textContent = `${state.count} 颗`;
+      if (minusBtn) minusBtn.disabled = state.count <= 1;
+      if (plusBtn) plusBtn.disabled = state.count >= 12;
+
+      if (countHint) {
+        const countDelta = getCountDeltaSec(preset);
+        if (preset.id === 'onsen') {
+          const boilMl = 1000 + Math.max(0, state.count - 2) * 250;
+          const boilLabel = (boilMl / 1000).toFixed(boilMl % 1000 === 0 ? 0 : 2).replace(/0$/, '') + 'L';
+          countHint.textContent = countDelta > 0
+            ? `已自动调整水量至 ${boilLabel}，并加时 +${countDelta} 秒`
+            : `已按 ${state.count} 颗自动配比水量（${boilLabel} 沸水）`;
+        } else if (countDelta > 0) {
+          countHint.textContent = `多颗冰箱蛋会拉低水温，已自动加时 +${countDelta} 秒`;
+        } else if (state.count >= 5) {
+          countHint.textContent = `常温多颗蛋请确保水量充足，基本无需加时`;
+        } else {
+          countHint.textContent = `1–4 颗沸水煮水量充足时无需额外加时`;
+        }
+      }
     }
 
     function renderDonenessGrid() {
@@ -1161,6 +1233,16 @@
         if (state.size === btn.dataset.size) return;
         handleConfigChange(() => { state.size = btn.dataset.size; });
       });
+    });
+
+    document.getElementById('count-minus-btn').addEventListener('click', () => {
+      if (state.count <= 1) return;
+      handleConfigChange(() => { state.count -= 1; });
+    });
+
+    document.getElementById('count-plus-btn').addEventListener('click', () => {
+      if (state.count >= 12) return;
+      handleConfigChange(() => { state.count += 1; });
     });
 
     document.getElementById('doneness-grid').addEventListener('click', (e) => {

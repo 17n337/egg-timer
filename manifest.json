@@ -1,0 +1,23 @@
+{
+  "name": "完美煮蛋计时器",
+  "short_name": "煮蛋计时",
+  "description": "按蛋温、数量与熟度精准计算煮蛋时间，分步响铃提醒",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF2",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
